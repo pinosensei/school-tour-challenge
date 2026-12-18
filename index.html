@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>My Favorite Place: School Tour Challenge</title>
-<meta name="claude:search" content="A rough classroom prototype of a pair speaking game for young English learners. One partner secretly taps a favorite place on a school floor plan, passes the tablet, and the other partner listens to a clue and taps a guess until the place is revealed. A warm-up pointing game says each place name aloud for students to touch. It looks like a blue blueprint of a U-shaped school around a playground, with fifteen labelled places and big buttons. Also called a guess-the-place game or school map game.">
+<meta name="claude:search" content="A rough classroom prototype of a pair speaking game for young English learners. One partner secretly taps a favorite place on a school floor plan, passes the tablet, and the other partner listens to a clue and taps a guess until the place is revealed. A warm-up pointing game says each place name aloud for students to touch. It looks like a blue blueprint of a U-shaped school around a playground, with fifteen labelled places and big buttons. Students can also make up to three places of their own, with a name, clue, picture and color. Students can switch to a second map of a community center with a pool, and pick a character who walks along the hallways to each answer. Arrow buttons let students walk the character anywhere along the halls. A third map shows a school with empty rooms, and students drag place names onto the rooms themselves. Also called a guess-the-place game or school map game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -39,7 +39,8 @@ svg{width:100%;height:100%;display:block}
 .note{font:600 14px "Baloo 2",system-ui,sans-serif;fill:#a9c9ef;text-anchor:middle;pointer-events:none}
 .wall{fill:none;stroke:#e8f3ff;stroke-width:5}
 #mapbox{background:#174a86;border-color:#0f3563}
-aside{background:var(--panel);border-radius:18px;border:2px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}
+aside{background:var(--panel);border-radius:18px;border:2px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
+#panel{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}
 aside h2{margin:0;font-size:15px;color:var(--soft);font-weight:700}
 .big{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.1;margin:0}
 .clue{background:light-dark(#fff6d6,#3a3214);border:2px dashed #d9a400;border-radius:14px;padding:10px 12px}
@@ -51,12 +52,90 @@ aside h2{margin:0;font-size:15px;color:var(--soft);font-weight:700}
 .spacer{flex:1}
 button{font:800 clamp(20px,2.4vw,26px) "Baloo 2",system-ui,sans-serif;border:0;border-radius:16px;min-height:64px;padding:8px 14px;color:#fff;background:var(--go);cursor:pointer;touch-action:manipulation}
 #listen{background:#7b4fd6}
+.cus-lbl{font-size:16px}
+.slot{fill:none;stroke:#a9c9ef;stroke-width:2;stroke-dasharray:6 6}
+.slot-t{font:700 15px "Baloo 2",system-ui,sans-serif;fill:#a9c9ef;text-anchor:middle;pointer-events:none}
+.slotg{cursor:pointer}
+.slotg:hover .slot,.slotg:focus-visible .slot{stroke:#ffc21a;stroke-width:3}
+form{display:flex;flex-direction:column;gap:8px;min-height:0}
+label{font-size:15px;font-weight:700;color:var(--soft)}
+input[type=text]{font:600 18px "Baloo 2",system-ui,sans-serif;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:light-dark(#fff,#0f1a24);color:var(--ink);min-height:48px;width:100%;user-select:text;-webkit-user-select:text}
+.picks{display:flex;flex-wrap:wrap;gap:6px}
+.picks button{min-height:46px;min-width:46px;padding:4px;border-radius:12px;background:light-dark(#e3edf5,#2a3d4f);border:3px solid transparent;font-size:15px;color:var(--ink)}
+.picks button.on{border-color:var(--ink)}
+.picks svg{width:30px;height:30px}
+.row{display:flex;gap:8px}.row button{flex:1;min-height:52px;font-size:19px}
+.ghost{background:light-dark(#e3edf5,#2a3d4f);color:var(--ink)}
+.danger{background:#c2402a}
+.mine{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:6px 8px}
+.mine b{flex:1;font-size:18px;line-height:1.1;overflow-wrap:anywhere}
+.mine button{min-height:44px;font-size:16px;padding:4px 10px}
+.make-scroll{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:8px}
 #again{background:#1d9b55}
 button:disabled{background:light-dark(#b9c8d4,#3b4b5a);color:light-dark(#eef3f7,#7f93a5);cursor:default}
 button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 #switch{background:#1d9b55;min-height:84px}
 .portrait{display:none}
+#mapbox{flex-direction:column;gap:6px}
+#mapbar{display:flex;align-items:center;gap:6px;flex:none}
+#maptabs{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+#maptabs button{min-height:44px;font-size:17px;padding:2px 14px;border-radius:10px;background:#2c62a3;color:#d6e8fb}
+#maptabs button.on{background:#fff;color:#174a86}
+#charbtn{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;overflow:hidden;background:#ffe9a8;border:3px solid #fff;flex:none}
+#charbtn svg{width:100%;height:100%}
+#map{flex:1;min-height:0;height:auto}
+#mapbox:has(.droproom) #map{touch-action:none}
+.eroom .room{fill:rgba(255,255,255,.03);stroke:#c7def7;stroke-width:3}
+.droproom{cursor:pointer}
+.droproom .room{stroke-dasharray:8 6}
+.droproom.hot .room,.place.hot .room{fill:rgba(255,194,26,.35);stroke:#ffc21a;stroke-width:6;stroke-dasharray:none}
+.sm-lbl{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;font-size:17px;padding:4px 12px;border-radius:999px;background:light-dark(#e3edf5,#2a3d4f);color:var(--ink);border:3px solid transparent;touch-action:none}
+.chip.mychip{background:light-dark(#fff0c2,#4a3d12)}
+.chip.on{border-color:var(--gold)}
+.dragchip{position:fixed;left:0;top:0;z-index:10;pointer-events:none;background:#ffc21a;color:#17324a;font:800 18px "Baloo 2",system-ui,sans-serif;padding:6px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.3);white-space:nowrap}
+#charpick{position:fixed;inset:0;background:rgba(5,25,50,.6);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}
+#charpick[hidden]{display:none}
+.cp-box{background:var(--panel);border-radius:18px;padding:16px;max-width:620px;width:100%;display:flex;flex-direction:column;gap:12px;max-height:100%;overflow:auto}
+.cp-box h2{margin:0;font-size:22px}
+.cp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cp{display:flex;flex-direction:column;align-items:center;gap:2px;background:light-dark(#eef4fa,#2a3d4f);color:var(--ink);border:3px solid transparent;border-radius:14px;padding:6px 2px;font-size:15px;min-height:0}
+.cp svg{width:52px;height:62px}
+.cp.on{border-color:var(--gold)}
+/* Walking animation from Direction Adventure: legs and arms move, body bobs */
+.character .person svg{overflow:visible}
+.character .leg,.character .arm{transform-box:fill-box}
+.character .leg{transform-origin:50% 0}
+.character .arm{transform-origin:50% 8%}
+.character.walking .person{animation:pinoBob .4s ease-in-out infinite}
+.character.walking.v .leg-a{animation:pinoLift .4s ease-in-out infinite}
+.character.walking.v .leg-b{animation:pinoLift .4s ease-in-out infinite -.2s}
+.character.walking.v .arm-a{animation:pinoArmFB .4s ease-in-out infinite -.2s}
+.character.walking.v .arm-b{animation:pinoArmFB .4s ease-in-out infinite}
+.character.walking.h .leg-a{animation:pinoStride .4s ease-in-out infinite}
+.character.walking.h .leg-b{animation:pinoStride .4s ease-in-out infinite -.2s}
+.character.walking.h .arm-a{animation:pinoArmSide .4s ease-in-out infinite -.2s}
+.character.walking.h .arm-b{animation:pinoArmSide .4s ease-in-out infinite}
+@keyframes pinoBob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-3px)}}
+@keyframes pinoLift{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(.82)}}
+@keyframes pinoArmFB{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes pinoStride{0%,100%{transform:rotate(28deg)}50%{transform:rotate(-28deg)}}
+@keyframes pinoArmSide{0%,100%{transform:rotate(32deg)}50%{transform:rotate(-32deg)}}
+@media (prefers-reduced-motion:reduce){.character.walking .person,.character.walking .leg,.character.walking .arm{animation:none!important}}
+
+/* Arrow buttons, like Direction Adventure: tap to turn, hold to walk */
+#pad{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,clamp(40px,6.4vh,54px));gap:5px;width:min(100%,250px);margin:0 auto;border-top:2px dashed var(--line);padding-top:10px}
+#pad[hidden]{display:none}
+.pd{min-height:0;padding:2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:12px;line-height:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 3px 0 rgba(0,0,0,.25);transition:transform .08s}
+.pd svg{width:24px;height:24px;fill:#fff;pointer-events:none}.pd span{pointer-events:none}
+.pd.up{grid-column:2;grid-row:1;background:#2fb84a}.pd.left{grid-column:1;grid-row:2;background:#1c7ed6}.pd.right{grid-column:3;grid-row:2;background:#f0780b}.pd.down{grid-column:2;grid-row:3;background:#e03131}
+.pd.left svg{transform:rotate(-90deg)}.pd.right svg{transform:rotate(90deg)}.pd.down svg{transform:rotate(180deg)}
+.pd.pressed{transform:scale(.92);filter:brightness(.88)}
+.pdhint{grid-column:2;grid-row:2;align-self:center;text-align:center;font-size:11px;line-height:1.1;color:var(--soft);font-weight:700}
+@media (max-height:640px){#pad{grid-template-rows:repeat(3,36px)}.pd span{display:none}}
 @media (orientation:portrait) and (max-width:900px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}aside{padding:12px}}
+@media (orientation:portrait) and (max-width:900px){aside{flex-direction:row;align-items:stretch}#pad{width:190px;margin:0;border-top:0;border-left:2px dashed var(--line);padding:0 0 0 10px;align-self:center}}
 </style>
 </head>
 <body>
@@ -67,10 +146,12 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
     <nav id="modes" aria-label="Mode">
       <button id="m-warm" data-mode="warm">Warm-up</button>
       <button id="m-pair" data-mode="pair">Pair Round</button>
+      <button id="m-make" data-mode="make">Make a place</button>
     </nav>
   </header>
   <main>
     <div id="mapbox">
+      <div id="mapbar"><div id="maptabs" role="tablist" aria-label="Choose a map"></div><button type="button" id="charbtn"></button></div>
       <svg id="map" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-label="School floor plan">
         <defs>
           <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#2c62a3" stroke-width="1"/></pattern>
@@ -78,51 +159,232 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
         <rect width="1000" height="600" fill="#174a86"/>
         <rect width="1000" height="600" fill="url(#grid)"/>
         <g id="plan"></g>
+        <g id="slots"></g>
         <g id="places"></g>
         <g id="toplabels"></g>
+        <g id="walker" class="character v" pointer-events="none"><g class="person"></g></g>
       </svg>
     </div>
-    <aside id="panel"></aside>
+    <aside id="side"><div id="panel"></div>
+      <div id="pad" role="group" aria-label="Walk the character">
+        <button type="button" class="pd up" data-dir="up" aria-label="Up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L21 15 H15 V21 H9 V15 H3Z"/></svg><span>Up</span></button>
+        <button type="button" class="pd left" data-dir="left" aria-label="Left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L21 15 H15 V21 H9 V15 H3Z"/></svg><span>Left</span></button>
+        <span class="pdhint" aria-hidden="true">tap: turn<br>hold: walk</span>
+        <button type="button" class="pd right" data-dir="right" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L21 15 H15 V21 H9 V15 H3Z"/></svg><span>Right</span></button>
+        <button type="button" class="pd down" data-dir="down" aria-label="Down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L21 15 H15 V21 H9 V15 H3Z"/></svg><span>Down</span></button>
+      </div></aside>
   </main>
 </div>
+<div id="charpick" hidden><div class="cp-box" role="dialog" aria-modal="true" aria-labelledby="cp-title"><h2 id="cp-title">Choose your walker</h2><div class="cp-grid"></div><button type="button" id="cp-close" class="ghost">Close</button></div></div>
 
 <script>
 {
-/* Floor plan in the textbook's U shape: left wing, main building with stairs, right wing, playground in the middle. Our own simple drawing. */
-const PLACES = [
-  {id:'library',   name:"library",                  clue:'I like books.',             x:24, y:24,  w:212, h:92, door:'r'},
-  {id:'nurse',     name:"school nurse's office",    clue:'I like the school nurse.',  x:24, y:116, w:212, h:92, door:'r'},
-  {id:'teachers',  name:"teachers' office",         clue:'I like my teachers.',       x:24, y:208, w:212, h:92, door:'r'},
-  {id:'principal', name:"school principal's office",clue:'I like the principal.',     x:24, y:300, w:212, h:92, door:'r'},
-  {id:'lunch',     name:"lunch room",               clue:'I like lunch.',             x:24, y:392, w:212, h:92, door:'r'},
-  {id:'cooking',   name:"cooking room",             clue:'I like cooking.',           x:24, y:484, w:212, h:92, door:'r'},
-  {id:'classroom', name:"classroom",                clue:'I like studying.',          x:300,y:24,  w:140, h:106, door:'b'},
-  {id:'restroom',  name:"restroom",                 clue:'I like washing my hands.',  x:560,y:24,  w:140, h:106, door:'b'},
-  {id:'computer',  name:"computer room",            clue:'I like computers.',         x:764,y:24,  w:212, h:76, door:'l'},
-  {id:'music',     name:"music room",               clue:'I like music.',             x:764,y:100, w:212, h:76, door:'l'},
-  {id:'office',    name:"school office",            clue:'I like helping.',           x:764,y:176, w:212, h:76, door:'l'},
-  {id:'arts',      name:"arts and crafts room",     clue:'I like drawing.',           x:764,y:252, w:212, h:76, door:'l'},
-  {id:'science',   name:"science room",             clue:'I like science.',           x:764,y:328, w:212, h:76, door:'l'},
-  {id:'gym',       name:"gym",                      clue:'I like sports.',            x:704,y:408, w:272, h:168, door:'t', big:true},
-  {id:'playground',name:"playground",               clue:'I like playing outside.',   x:322,y:238, w:356, h:338, door:'', big:true, open:true}
-];
+/* Two blueprint maps. Each is our own simple drawing. Halls are the lines the walking character follows. */
 const BG='#174a86';
+const W2=(a,b)=>[a,b];
+const shelves=p=>[0,1,2].map(i=>`<line x1="${p.x+16}" y1="${p.y+18+i*24}" x2="${p.x+p.w/2-14}" y2="${p.y+18+i*24}"/><line x1="${p.x+p.w/2+14}" y1="${p.y+18+i*24}" x2="${p.x+p.w-16}" y2="${p.y+18+i*24}"/>`).join('');
+const court=p=>`<rect x="${p.x+24}" y="${p.y+24}" width="${p.w-48}" height="${p.h-48}"/><line x1="${p.x+p.w/2}" y1="${p.y+24}" x2="${p.x+p.w/2}" y2="${p.y+p.h-24}"/><circle cx="${p.x+p.w/2}" cy="${p.y+p.h/2}" r="24"/>`;
+const MAPS={
+ school:{
+  name:'School', title:'School floor plan', key:'schoolTour.myPlaces.v1',
+  places:[
+   {id:'library',   name:"library",                  clue:'I like books.',             x:24, y:24,  w:212, h:92, door:'r'},
+   {id:'nurse',     name:"school nurse's office",    clue:'I like the school nurse.',  x:24, y:116, w:212, h:92, door:'r'},
+   {id:'teachers',  name:"teachers' office",         clue:'I like my teachers.',       x:24, y:208, w:212, h:92, door:'r'},
+   {id:'principal', name:"school principal's office",clue:'I like the principal.',     x:24, y:300, w:212, h:92, door:'r'},
+   {id:'lunch',     name:"lunch room",               clue:'I like lunch.',             x:24, y:392, w:212, h:92, door:'r'},
+   {id:'cooking',   name:"cooking room",             clue:'I like cooking.',           x:24, y:484, w:212, h:92, door:'r'},
+   {id:'classroom', name:"classroom",                clue:'I like studying.',          x:300,y:24,  w:140, h:106, door:'b'},
+   {id:'restroom',  name:"restroom",                 clue:'I like washing my hands.',  x:560,y:24,  w:140, h:106, door:'b'},
+   {id:'computer',  name:"computer room",            clue:'I like computers.',         x:764,y:24,  w:212, h:76, door:'l'},
+   {id:'music',     name:"music room",               clue:'I like music.',             x:764,y:100, w:212, h:76, door:'l'},
+   {id:'office',    name:"school office",            clue:'I like helping.',           x:764,y:176, w:212, h:76, door:'l'},
+   {id:'arts',      name:"arts and crafts room",     clue:'I like drawing.',           x:764,y:252, w:212, h:76, door:'l'},
+   {id:'science',   name:"science room",             clue:'I like science.',           x:764,y:328, w:212, h:76, door:'l'},
+   {id:'gym',       name:"gym",                      clue:'I like sports.',            x:704,y:408, w:272, h:168, door:'t', big:true, hall:W2(732,395), face:'down'},
+   {id:'playground',name:"playground",               clue:'I like playing outside.',   x:322,y:238, w:356, h:214, door:'', big:true, open:true, hall:W2(500,300), face:'down'}
+  ],
+  slots:[{x:322,y:462,w:112,h:114},{x:444,y:462,w:112,h:114},{x:566,y:462,w:112,h:114}],
+  slotY:457,
+  lines:{nurse:["school nurse's","office"], teachers:["teachers'","office"], principal:["school principal's","office"], arts:["arts and crafts","room"], computer:["computer","room"], science:["science","room"], cooking:["cooking","room"], lunch:["lunch","room"], music:["music","room"], office:["school","office"]},
+  fx:{
+   library: p => [0,1,2].map(i=>`<line x1="${p.x+20}" y1="${p.y+18+i*28}" x2="${p.x+70}" y2="${p.y+18+i*28}"/><line x1="${p.x+142}" y1="${p.y+18+i*28}" x2="${p.x+192}" y2="${p.y+18+i*28}"/>`).join(''),
+   classroom: p => [0,1,2].map(i=>`<rect x="${p.x+20+i*38}" y="${p.y+66}" width="24" height="16"/>`).join('')+`<line x1="${p.x+30}" y1="${p.y+12}" x2="${p.x+110}" y2="${p.y+12}" stroke-width="4"/>`,
+   restroom: p => [1,2,3].map(i=>`<line x1="${p.x+i*35}" y1="${p.y+4}" x2="${p.x+i*35}" y2="${p.y+40}"/>`).join(''),
+   gym: court,
+   playground: p => `<rect x="${p.x+50}" y="${p.y+70}" width="${p.w-100}" height="${p.h-140}" rx="${(p.h-140)/2}"/><rect x="${p.x+80}" y="${p.y+100}" width="${p.w-160}" height="${p.h-200}" rx="${(p.h-200)/2}"/>`,
+   lunch: p => `<rect x="${p.x+18}" y="${p.y+62}" width="50" height="18"/><rect x="${p.x+144}" y="${p.y+62}" width="50" height="18"/>`,
+   cooking: p => `<circle cx="${p.x+30}" cy="${p.y+70}" r="9"/><circle cx="${p.x+54}" cy="${p.y+70}" r="9"/><rect x="${p.x+150}" y="${p.y+60}" width="44" height="20"/>`,
+   computer: p => [0,1,2,3].map(i=>`<rect x="${p.x+30+i*44}" y="${p.y+56}" width="22" height="12"/>`).join(''),
+   music: p => `<rect x="${p.x+160}" y="${p.y+14}" width="36" height="22"/>`,
+   science: p => `<rect x="${p.x+18}" y="${p.y+56}" width="46" height="14"/><rect x="${p.x+148}" y="${p.y+56}" width="46" height="14"/>`
+  },
+  halls:[{x:268,y0:40,y1:560},{y:200,x0:268,x1:732},{x:732,y0:40,y1:395},{x:500,y0:200,y1:457},{y:457,x0:378,x1:622}],
+  start:W2(500,206),
+  plan:()=>`
+    <rect class="wall" x="20" y="20" width="280" height="560"/>
+    <rect class="wall" x="296" y="20" width="408" height="194"/>
+    <rect class="wall" x="700" y="20" width="280" height="560"/>
+    <text class="note" transform="translate(290 300) rotate(-90)">hallway</text>
+    <text class="note" transform="translate(754 216) rotate(90)">hallway</text>
+    <text class="note" x="342" y="160">hallway</text>
+    <g class="fx" stroke="#a9c9ef" stroke-width="2" fill="none">
+      <rect x="444" y="24" width="112" height="106"/>
+      ${[1,2,3,4,5,6].map(i=>`<line x1="444" y1="${24+i*11.8}" x2="556" y2="${24+i*11.8}"/>`).join('')}
+    </g>
+    <text class="note" x="500" y="122">stairs to 2F</text>
+    <line x1="298" y1="136" x2="298" y2="208" stroke="${BG}" stroke-width="10"/><line x1="702" y1="136" x2="702" y2="208" stroke="${BG}" stroke-width="10"/>
+    <line x1="460" y1="214" x2="540" y2="214" stroke="${BG}" stroke-width="8"/>
+    <path d="M460 214 a40 40 0 0 0 40 40 M540 214 a40 40 0 0 1 -40 40" fill="none" stroke="#a9c9ef" stroke-width="1.5"/>
+    <text class="lbl" x="420" y="206">entrance</text>
+    <line x1="300" y1="580" x2="700" y2="580" stroke="#a9c9ef" stroke-width="2" stroke-dasharray="8 8"/>`
+ },
+ center:{
+  name:'Community Center', title:'Community center floor plan', key:'schoolTour.myPlaces.center.v1',
+  places:[
+   {id:'pool',      name:"swimming pool",        clue:'I like swimming.',          x:190,y:20, w:230,h:150, door:'b', big:true},
+   {id:'kidspool',  name:"children's pool",      clue:'I like playing in water.',  x:420,y:20, w:100,h:150, door:'b'},
+   {id:'library',   name:"library",              clue:'I like books.',             x:560,y:20, w:130,h:150, door:'b'},
+   {id:'computer',  name:"computer room",        clue:'I like computers.',         x:690,y:20, w:140,h:150, door:'b'},
+   {id:'hall',      name:"multi-purpose hall",   clue:'I like dancing.',           x:830,y:20, w:150,h:150, door:'b'},
+   {id:'principal', name:"principal's office",   clue:'I like the principal.',     x:20, y:20, w:140,h:140, door:'r'},
+   {id:'staff',     name:"staff room",           clue:'I like my teachers.',       x:20, y:160,w:140,h:140, door:'r'},
+   {id:'office',    name:"office",               clue:'I like helping.',           x:20, y:300,w:140,h:140, door:'r'},
+   {id:'reception', name:"reception",            clue:'I like saying hello.',      x:20, y:440,w:140,h:140, door:'r'},
+   {id:'gym',       name:"gym",                  clue:'I like sports.',            x:196,y:222,w:204,h:208, door:'t', big:true},
+   {id:'classroom', name:"classroom",            clue:'I like studying.',          x:400,y:222,w:120,h:208, door:'t'},
+   {id:'music',     name:"music room",           clue:'I like music.',             x:520,y:222,w:120,h:208, door:'t'},
+   {id:'arts',      name:"arts and crafts room", clue:'I like drawing.',           x:680,y:222,w:150,h:208, door:'t'},
+   {id:'kitchen',   name:"kitchen",              clue:'I like cooking.',           x:830,y:222,w:150,h:104, door:'t'},
+   {id:'club',      name:"club room",            clue:'I like my friends.',        x:830,y:326,w:150,h:104, door:'b'},
+   {id:'playroom',  name:"playroom",             clue:'I like toys.',              x:196,y:480,w:104,h:100, door:'t'},
+   {id:'locker',    name:"locker room",          clue:'I like my locker.',         x:430,y:480,w:120,h:100, door:'t'},
+   {id:'nurse',     name:"nurse's office",       clue:'I like the nurse.',         x:550,y:480,w:130,h:100, door:'t'}
+  ],
+  slots:[{x:692,y:484,w:92,h:92},{x:788,y:484,w:92,h:92},{x:884,y:484,w:92,h:92}],
+  slotY:472,
+  lines:{pool:['swimming','pool'], kidspool:["children's",'pool'], computer:['computer','room'], hall:['multi-purpose','hall'], principal:["principal's",'office'], staff:['staff','room'], music:['music','room'], arts:['arts and','crafts room'], club:['club','room'], locker:['locker','room'], nurse:["nurse's",'office']},
+  fx:{
+   pool: p => `<rect x="${p.x+18}" y="${p.y+16}" width="${p.w-36}" height="${p.h-46}" rx="6"/>`+[1,2,3].map(i=>`<line x1="${p.x+22}" y1="${p.y+16+i*(p.h-46)/4}" x2="${p.x+p.w-22}" y2="${p.y+16+i*(p.h-46)/4}" stroke-dasharray="6 6"/>`).join(''),
+   kidspool: p => `<rect x="${p.x+14}" y="${p.y+16}" width="${p.w-28}" height="${p.h-46}" rx="14"/><path d="M${p.x+24} ${p.y+40} q10 -8 20 0 t20 0 t20 0"/>`,
+   library: shelves,
+   computer: p => [0,1,2].map(i=>`<rect x="${p.x+18+i*40}" y="${p.y+20}" width="24" height="14"/>`).join(''),
+   hall: p => `<rect x="${p.x+20}" y="${p.y+16}" width="${p.w-40}" height="22"/>`,
+   gym: court,
+   classroom: p => [0,1].map(i=>[0,1].map(j=>`<rect x="${p.x+26+i*44}" y="${p.y+130+j*30}" width="24" height="16"/>`).join('')).join('')+`<line x1="${p.x+24}" y1="${p.y+40}" x2="${p.x+96}" y2="${p.y+40}" stroke-width="4"/>`,
+   music: p => `<rect x="${p.x+30}" y="${p.y+140}" width="60" height="30"/><line x1="${p.x+40}" y1="${p.y+140}" x2="${p.x+40}" y2="${p.y+158}"/><line x1="${p.x+52}" y1="${p.y+140}" x2="${p.x+52}" y2="${p.y+158}"/><line x1="${p.x+64}" y1="${p.y+140}" x2="${p.x+64}" y2="${p.y+158}"/><line x1="${p.x+76}" y1="${p.y+140}" x2="${p.x+76}" y2="${p.y+158}"/>`,
+   arts: p => `<rect x="${p.x+24}" y="${p.y+140}" width="44" height="30"/><rect x="${p.x+84}" y="${p.y+140}" width="44" height="30"/>`,
+   kitchen: p => `<circle cx="${p.x+110}" cy="${p.y+78}" r="8"/><circle cx="${p.x+130}" cy="${p.y+78}" r="8"/>`,
+   reception: p => `<path d="M${p.x+20} ${p.y+110} h70 v-20"/>`
+  },
+  halls:[{x:178,y0:40,y1:560},{y:212,x0:178,x1:960},{y:472,x0:178,x1:960},{x:660,y0:212,y1:472},{x:365,y0:472,y1:556}],
+  start:W2(365,556),
+  plan:()=>`
+    <rect class="wall" x="20" y="20" width="960" height="560"/>
+    <text class="note" x="378" y="200">hallway</text>
+    <text class="note" x="520" y="462">hallway</text>
+    <text class="note" transform="translate(184 300) rotate(-90)">hallway</text>
+    <g class="fx" stroke="#a9c9ef" stroke-width="2" fill="none">
+      <rect x="520" y="20" width="40" height="150"/>
+      ${[1,2,3,4,5,6,7,8,9].map(i=>`<line x1="520" y1="${20+i*15}" x2="560" y2="${20+i*15}"/>`).join('')}
+      <rect x="300" y="480" width="130" height="100"/>
+    </g>
+    <text class="note" transform="translate(546 96) rotate(-90)">stairs</text>
+    <line x1="340" y1="580" x2="390" y2="580" stroke="${BG}" stroke-width="8"/>
+    <path d="M340 580 a50 50 0 0 1 50 -50" fill="none" stroke="#a9c9ef" stroke-width="1.5"/>
+    <text class="lbl" x="365" y="516">entrance</text>
+    <text class="note" x="365" y="536">lobby</text>`
+ },
+ build:{
+  name:'Build a School', title:'School floor plan with empty rooms', key:'schoolTour.myPlaces.build.v1', build:true, placedKey:'schoolTour.build.v1',
+  rooms:(()=>{
+    const r=[], tx=[[156,101],[257,101],[358,102],[540,101],[641,101],[742,102]], cy=[[24,176],[200,190],[390,186]];
+    cy.forEach(([y,h],i)=>{ r.push({rid:'l'+i,x:24,y,w:96,h,door:'r'}); r.push({rid:'r'+i,x:880,y,w:96,h,door:'l'}); });
+    tx.forEach(([x,w],i)=>{ r.push({rid:'t'+i,x,y:24,w,h:146,door:'b'}); r.push({rid:'b'+i,x,y:430,w,h:146,door:'t'}); });
+    r.push({rid:'m1',x:336,y:216,w:146,h:168,door:'r'},{rid:'m2',x:518,y:216,w:146,h:168,door:'l'});
+    r.push({rid:'ca',x:166,y:216,w:160,h:168,door:'',open:true,hall:W2(246,412),face:'up'},{rid:'cb',x:674,y:216,w:160,h:168,door:'',open:true,hall:W2(754,412),face:'up'});
+    return r;
+  })(),
+  names:[
+   {id:'classroom', name:"classroom",                clue:'I like studying.'},
+   {id:'library',   name:"library",                  clue:'I like books.'},
+   {id:'gym',       name:"gym",                      clue:'I like sports.'},
+   {id:'music',     name:"music room",               clue:'I like music.'},
+   {id:'science',   name:"science room",             clue:'I like science.'},
+   {id:'computer',  name:"computer room",            clue:'I like computers.'},
+   {id:'arts',      name:"arts and crafts room",     clue:'I like drawing.'},
+   {id:'lunch',     name:"lunch room",               clue:'I like lunch.'},
+   {id:'cooking',   name:"cooking room",             clue:'I like cooking.'},
+   {id:'nurse',     name:"school nurse's office",    clue:'I like the school nurse.'},
+   {id:'teachers',  name:"teachers' office",         clue:'I like my teachers.'},
+   {id:'principal', name:"school principal's office",clue:'I like the principal.'},
+   {id:'office',    name:"school office",            clue:'I like helping.'},
+   {id:'restroom',  name:"restroom",                 clue:'I like washing my hands.'},
+   {id:'playground',name:"playground",               clue:'I like playing outside.'},
+   {id:'courtyard', name:"courtyard",                clue:'I like trees and flowers.'}
+  ],
+  places:[], slots:[], slotY:0, lines:{},
+  fx:{
+   ca: p => [[50,50],[110,60],[80,120]].map(([a,b])=>`<circle cx="${p.x+a}" cy="${p.y+b}" r="14"/><circle cx="${p.x+a}" cy="${p.y+b}" r="5"/>`).join(''),
+   cb: p => [[50,60],[110,50],[80,120]].map(([a,b])=>`<circle cx="${p.x+a}" cy="${p.y+b}" r="14"/><circle cx="${p.x+a}" cy="${p.y+b}" r="5"/>`).join('')
+  },
+  halls:[{x:138,y0:40,y1:560},{x:862,y0:40,y1:560},{y:188,x0:138,x1:862},{y:412,x0:138,x1:862},{x:500,y0:150,y1:412}],
+  start:W2(500,150),
+  plan:()=>`
+    <rect class="wall" x="20" y="20" width="960" height="560"/>
+    <line class="wall" x1="460" y1="20" x2="460" y2="170"/><line class="wall" x1="540" y1="20" x2="540" y2="170"/>
+    <line x1="476" y1="20" x2="524" y2="20" stroke="${BG}" stroke-width="8"/>
+    <path d="M476 20 a24 24 0 0 0 24 24 M524 20 a24 24 0 0 1 -24 24" fill="none" stroke="#a9c9ef" stroke-width="1.5"/>
+    <text class="lbl sm-lbl" x="500" y="80">entrance</text>
+    <g class="fx" stroke="#a9c9ef" stroke-width="2" fill="none">
+      <rect x="460" y="430" width="80" height="146"/>
+      ${[1,2,3,4,5,6,7,8].map(i=>`<line x1="460" y1="${430+i*16}" x2="540" y2="${430+i*16}"/>`).join('')}
+    </g>
+    <text class="note" x="500" y="568">stairs</text>
+    <text class="note" x="400" y="200">hallway</text>
+    <text class="note" x="400" y="424">hallway</text>
+    <text class="note" transform="translate(504 350) rotate(90)">hallway</text>`
+ }
+};
+const MAP_IDS=Object.keys(MAPS);
+let mapId='school';
+try{ const v=localStorage.getItem('schoolTour.map.v1'); if(MAPS[v]) mapId=v; }catch(e){}
+let M=MAPS[mapId];
 
-/* Two-line labels for long names */
-const LINES = {nurse:["school nurse's","office"], teachers:["teachers'","office"], principal:["school principal's","office"], arts:["arts and crafts","room"], computer:["computer","room"], science:["science","room"], cooking:["cooking","room"], lunch:["lunch","room"], music:["music","room"], office:["school","office"]};
-
-/* Faint furniture lines, blueprint style */
-const FX = {
-  library: p => [0,1,2].map(i=>`<line x1="${p.x+20}" y1="${p.y+18+i*28}" x2="${p.x+70}" y2="${p.y+18+i*28}"/><line x1="${p.x+142}" y1="${p.y+18+i*28}" x2="${p.x+192}" y2="${p.y+18+i*28}"/>`).join(''),
-  classroom: p => [0,1,2].map(i=>[0,1].map(j=>`<rect x="${p.x+20+i*38}" y="${p.y+66+j*0}" width="24" height="16"/>`).join('')).join('')+`<line x1="${p.x+30}" y1="${p.y+12}" x2="${p.x+110}" y2="${p.y+12}" stroke-width="4"/>`,
-  restroom: p => [1,2,3].map(i=>`<line x1="${p.x+i*35}" y1="${p.y+4}" x2="${p.x+i*35}" y2="${p.y+40}"/>`).join(''),
-  gym: p => `<rect x="${p.x+24}" y="${p.y+24}" width="${p.w-48}" height="${p.h-48}"/><line x1="${p.x+p.w/2}" y1="${p.y+24}" x2="${p.x+p.w/2}" y2="${p.y+p.h-24}"/><circle cx="${p.x+p.w/2}" cy="${p.y+p.h/2}" r="24"/>`,
-  playground: p => `<rect x="${p.x+50}" y="${p.y+70}" width="${p.w-100}" height="${p.h-140}" rx="${(p.h-140)/2}"/><rect x="${p.x+80}" y="${p.y+100}" width="${p.w-160}" height="${p.h-200}" rx="${(p.h-200)/2}"/>`,
-  lunch: p => `<rect x="${p.x+18}" y="${p.y+62}" width="50" height="18"/><rect x="${p.x+144}" y="${p.y+62}" width="50" height="18"/>`,
-  cooking: p => `<circle cx="${p.x+30}" cy="${p.y+70}" r="9"/><circle cx="${p.x+54}" cy="${p.y+70}" r="9"/><rect x="${p.x+150}" y="${p.y+60}" width="44" height="20"/>`,
-  computer: p => [0,1,2,3].map(i=>`<rect x="${p.x+30+i*44}" y="${p.y+56}" width="22" height="12"/>`).join(''),
-  music: p => `<rect x="${p.x+160}" y="${p.y+14}" width="36" height="22"/>`,
-  science: p => `<rect x="${p.x+18}" y="${p.y+56}" width="46" height="14"/><rect x="${p.x+148}" y="${p.y+56}" width="46" height="14"/>`
+/* ---------- Students' own places: up to 3 per map, saved on this tablet only ---------- */
+const COLORS=['#ff7a7a','#ffc21a','#5fd38d','#6fb7ff','#c58cff'];
+const ICONS={
+  star:'<path d="M0-14 4-4 15-4 6 3 9 14 0 7-9 14-6 3-15-4-4-4z"/>',
+  heart:'<path d="M0 13C-18 0-14-14-6-12-2-11 0-7 0-7S2-11 6-12C14-14 18 0 0 13z"/>',
+  flower:'<circle r="5"/><circle cy="-9" r="6"/><circle cy="9" r="6"/><circle cx="-9" r="6"/><circle cx="9" r="6"/>',
+  tree:'<circle cy="-5" r="10"/><rect x="-3" y="3" width="6" height="11"/>',
+  house:'<path d="M-13 0 0-12 13 0V13H-13z"/>',
+  ball:'<circle r="12"/>'
+};
+function loadMine(){
+  try{ const raw=JSON.parse(localStorage.getItem(M.key)||'[]'); if(Array.isArray(raw)) return raw.filter(m=>m&&typeof m.id==='string'&&/^my\d+$/.test(m.id)&&typeof m.name==='string'&&m.name.trim()&&Number.isInteger(m.slot)&&(M.build?m.slot===-1:!!M.slots[m.slot])&&COLORS.includes(m.color)&&ICONS[m.icon]).map(m=>({id:m.id,slot:m.slot,name:m.name.slice(0,24),clue:typeof m.clue==='string'?m.clue.slice(0,40):'',icon:m.icon,color:m.color})).slice(0,3); }catch(e){}
+  return [];
+}
+let mine=loadMine();
+/* Build a School: which name sits in which room. Saved on this tablet only. */
+function loadPlaced(){
+  if(!M.build) return {};
+  const ok=new Set(M.names.map(n=>n.id).concat(mine.map(m=>m.id))), rids=new Set(M.rooms.map(r=>r.rid)), out={}, seen=new Set();
+  try{ const raw=JSON.parse(localStorage.getItem(M.placedKey)||'{}'); if(raw&&typeof raw==='object') for(const [k,v] of Object.entries(raw)) if(rids.has(k)&&typeof v==='string'&&ok.has(v)&&!seen.has(v)){ out[k]=v; seen.add(v); } }catch(e){}
+  return out;
+}
+let placed=loadPlaced();
+function savePlaced(){ if(M.build) try{localStorage.setItem(M.placedKey,JSON.stringify(placed))}catch(e){} }
+const nameList=()=>M.build ? M.names.concat(mine.map(m=>({id:m.id,name:m.name,clue:m.clue,custom:true,icon:m.icon,color:m.color}))) : places();
+const roomOf=id=>Object.keys(placed).find(k=>placed[k]===id);
+function saveMine(){ try{localStorage.setItem(M.key,JSON.stringify(mine))}catch(e){} }
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function wrap(t,max){ const w=t.split(/\s+/),out=[];let cur='';for(const x of w){ if(cur&&(cur+' '+x).length>max){out.push(cur);cur=x}else cur=cur?cur+' '+x:x } if(cur)out.push(cur); return out.slice(0,3); }
+function customPlace(m){ const sl=M.slots[m.slot]; return {id:m.id,name:m.name,clue:m.clue,x:sl.x,y:sl.y,w:sl.w,h:sl.h,door:'',custom:true,icon:m.icon,color:m.color,hall:W2(sl.x+sl.w/2,M.slotY),face:'down'}; }
+const places=()=>{
+  if(!M.build) return M.places.concat(mine.map(customPlace));
+  const names=nameList();
+  return M.rooms.filter(r=>placed[r.rid]).map(r=>Object.assign({},r,names.find(n=>n.id===placed[r.rid])));
 };
 
 function door(p){
@@ -135,53 +397,66 @@ function door(p){
 }
 
 function label(p){
-  const lines=LINES[p.id]||[p.name], lh=20, cy=p.y+p.h/2 - (lines.length-1)*lh/2 + 7;
-  return lines.map((t,i)=>`<text class="lbl${p.big?' big-lbl':''}" x="${p.x+p.w/2}" y="${(p.open?p.y+p.h/2:cy)+i*lh}">${t}</text>`).join('');
+  if(p.custom){ const L=wrap(p.name,11), lh=17, y0=p.y+68-(L.length-1)*lh/2; return L.map((t,i)=>`<text class="lbl cus-lbl" x="${p.x+p.w/2}" y="${y0+i*lh+(L.length>1?8:6)}">${esc(t)}</text>`).join(''); }
+  const lines=M.build?wrap(p.name,Math.max(6,Math.floor(p.w/10))):(M.lines[p.id]||[p.name]), lh=20, cy=p.y+p.h/2 - (lines.length-1)*lh/2 + 7;
+  return lines.map((t,i)=>`<text class="lbl${p.big?' big-lbl':''}${M.build?' sm-lbl':''}" x="${p.x+p.w/2}" y="${(p.open?p.y+p.h/2:cy)+i*lh}">${esc(t)}</text>`).join('');
 }
 
 const $ = id => document.getElementById(id);
-const byId = id => PLACES.find(p=>p.id===id);
+const byId = id => places().find(p=>p.id===id);
 
 /* Round state. The secret answer lives only here, never in the page. */
 let st = {phase:'choose', pick:null, answer:null, tries:0, wrong:null, round:1};
 
 function drawMap(){
   /* Building walls, hallways, stairs and entrance (not choosable) */
-  $('plan').innerHTML = `
-    <rect class="wall" x="20" y="20" width="280" height="560"/>
-    <rect class="wall" x="296" y="20" width="408" height="194"/>
-    <rect class="wall" x="700" y="20" width="280" height="560"/>
-    <text class="note" transform="translate(268 300) rotate(-90)">hallway</text>
-    <text class="note" transform="translate(732 216) rotate(90)">hallway</text>
-    <text class="note" x="380" y="176">hallway</text>
-    <g class="fx" stroke="#a9c9ef" stroke-width="2" fill="none">
-      <rect x="444" y="24" width="112" height="106"/>
-      ${[1,2,3,4,5,6].map(i=>`<line x1="444" y1="${24+i*11.8}" x2="556" y2="${24+i*11.8}"/>`).join('')}
-    </g>
-    <text class="note" x="500" y="122">stairs to 2F</text>
-    <line x1="298" y1="136" x2="298" y2="208" stroke="${BG}" stroke-width="10"/><line x1="702" y1="136" x2="702" y2="208" stroke="${BG}" stroke-width="10"/>
-    <line x1="460" y1="214" x2="540" y2="214" stroke="${BG}" stroke-width="8"/>
-    <path d="M460 214 a40 40 0 0 0 40 40 M540 214 a40 40 0 0 1 -40 40" fill="none" stroke="#a9c9ef" stroke-width="1.5"/>
-    <text class="lbl" x="500" y="196">entrance</text>
-    <line x1="300" y1="580" x2="700" y2="580" stroke="#a9c9ef" stroke-width="2" stroke-dasharray="8 8"/>`;
-  $('places').innerHTML = PLACES.map(p=>`
-    <g class="place" data-id="${p.id}" role="button" tabindex="0" aria-label="${p.name}">
-      <rect class="room" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" ${p.open?'rx="18" stroke-dasharray="14 10"':''}/>
-      ${FX[p.id]?`<g class="fx" fill="none" stroke="#a9c9ef" stroke-width="2" opacity=".55">${FX[p.id](p)}</g>`:''}
+  $('plan').innerHTML = M.plan();
+  $('map').setAttribute('aria-label',M.title);
+  roomEls=new Map();
+  if(M.build){
+    const make=mode==='make';
+    $('slots').innerHTML = M.rooms.filter(r=>!placed[r.rid]).map(r=>`<g class="eroom${make?' droproom':''}"${make?' role="button" tabindex="0" aria-label="Empty room"':''}>
+      <rect class="room" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" ${r.open?'rx="18" stroke-dasharray="14 10"':''}/>
+      ${M.fx[r.rid]?`<g class="fx" fill="none" stroke="#a9c9ef" stroke-width="2" opacity=".55">${M.fx[r.rid](r)}</g>`:''}${door(r)}</g>`).join('');
+    const empty=M.rooms.filter(r=>!placed[r.rid]);
+    $('slots').querySelectorAll('.eroom').forEach((g,i)=>{
+      const rid=empty[i].rid; roomEls.set(rid,g);
+      if(make){ g.addEventListener('click',()=>roomTap(rid)); g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();roomTap(rid)}}); }
+    });
+  }
+  const used=new Set(mine.map(m=>m.slot));
+  if(!M.build) $('slots').innerHTML = M.slots.map((sl,i)=>used.has(i)?'':(mode==='make'
+    ? `<g class="slotg" data-slot="${i}" role="button" tabindex="0" aria-label="Empty spot ${i+1}"><rect class="slot" x="${sl.x+4}" y="${sl.y+4}" width="${sl.w-8}" height="${sl.h-8}" rx="10"/><text class="slot-t" x="${sl.x+sl.w/2}" y="${sl.y+sl.h/2-4}">+ new</text><text class="slot-t" x="${sl.x+sl.w/2}" y="${sl.y+sl.h/2+14}">place</text></g>`
+    : `<rect class="slot" x="${sl.x+4}" y="${sl.y+4}" width="${sl.w-8}" height="${sl.h-8}" rx="10" opacity=".45"/>`)).join('');
+  document.querySelectorAll('.slotg').forEach(g=>{
+    const go=()=>{ edit={id:null,slot:+g.dataset.slot,name:'',clue:'',icon:'star',color:COLORS[0]}; render(); };
+    g.addEventListener('click',go);
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+  $('places').innerHTML = places().map(p=>`
+    <g class="place" data-id="${p.id}" role="button" tabindex="0" aria-label="${esc(p.name)}">
+      <rect class="room" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" ${p.open?'rx="18" stroke-dasharray="14 10"':''} ${p.custom?`style="fill:${p.color};fill-opacity:.3"`:''}/>
+      ${p.custom?`<g transform="translate(${p.x+p.w/2} ${p.y+30})" fill="${p.color}" stroke="#fff" stroke-width="1.5">${ICONS[p.icon]||ICONS.star}</g>`:''}
+      ${M.fx[p.rid||p.id]&&!p.custom?`<g class="fx" fill="none" stroke="#a9c9ef" stroke-width="2" opacity=".55">${M.fx[p.rid||p.id](p)}</g>`:''}
       ${door(p)}
       ${label(p)}
     </g>`).join('');
   document.querySelectorAll('.place').forEach(g=>{
-    g.addEventListener('click',()=>tap(g.dataset.id));
+    if(M.build){ const rid=roomOf(g.dataset.id); if(rid) roomEls.set(rid,g); if(mode==='make') g.addEventListener('pointerdown',e=>startDrag(e,g.dataset.id,g.getAttribute('aria-label'),true)); }
+    g.addEventListener('click',()=>{ if(!dragEnded) tap(g.dataset.id); });
     g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(g.dataset.id)}});
   });
 }
 
 function tap(id){
   if(mode==='warm') return warmTap(id);
+  if(mode==='make'){
+    if(M.build){ const rid=roomOf(id); if(rid) roomTap(rid); return; }
+    const m=mine.find(m=>m.id===id); if(m){ edit=Object.assign({},m); ask=false; render(); } return;
+  }
   if(st.phase==='choose'){ st.pick=id; }
   else if(st.phase==='guess'){
-    if(id===st.answer){ st.phase='reveal'; st.wrong=null; }
+    if(id===st.answer){ st.phase='reveal'; st.wrong=null; walkerHome(); walkTo(byId(id)); }
     else { st.tries++; st.wrong=id; }
   }
   render();
@@ -190,16 +465,17 @@ function tap(id){
 function hidePass(){
   if(st.phase!=='choose'||!st.pick) return;
   st.answer=st.pick; st.pick=null; st.wrong=null; st.tries=0; st.phase='guess';
-  render();
+  walkerHome(); render();
 }
 
 function switchRoles(){
   st={phase:'choose', pick:null, answer:null, tries:0, wrong:null, round:st.round+1};
-  render();
+  walkerHome(); render();
 }
 
 function renderPair(){
   const role=$('role'), say=$('say'), panel=$('panel');
+  if(needSetup('pair')) return;
   document.querySelectorAll('.place').forEach(g=>{
     const id=g.dataset.id;
     g.classList.toggle('sel', st.phase==='choose' && st.pick===id);
@@ -214,9 +490,9 @@ function renderPair(){
     const p=st.pick&&byId(st.pick);
     panel.innerHTML = p ? `
       <h2>Your secret place</h2>
-      <p class="big">${p.name}</p>
-      <div class="clue"><h2>Optional clue to say</h2><b>“${p.clue}”</b></div>
-      <p class="hint">Remember your clue. It will be hidden.</p>
+      <p class="big">${esc(p.name)}</p>
+      ${p.clue?`<div class="clue"><h2>Optional clue to say</h2><b>“${esc(p.clue)}”</b></div>
+      <p class="hint">Remember your clue. It will be hidden.</p>`:'<p class="hint">Think of a clue to say, like “I like ___.”</p>'}
       <div class="spacer"></div>
       <button id="hide">Hide &amp; Pass</button>`
     : `
@@ -234,14 +510,14 @@ function renderPair(){
       <h2>Ask your partner</h2>
       <p class="big">“The ___?”</p>
       <p class="hint">Say the place, then tap it on the map.</p>
-      ${w?`<div class="msg try" id="try">Try again!</div><p class="hint">Not the ${w.name}. Listen again.</p>`:''}
+      ${w?`<div class="msg try" id="try">Try again!</div><p class="hint">Not the ${esc(w.name)}. Listen again.</p>`:''}
       <div class="spacer"></div>`;
   } else {
     role.textContent='Found it!'; role.classList.add('reveal');
     say.textContent='Guide, say it aloud!';
     const p=byId(st.answer);
     panel.innerHTML = `
-      <h2>${p.name}</h2>
+      <h2>${esc(p.name)}</h2>
       <div class="msg yes" id="yes">This is my favorite place.</div>
       <p class="hint">Now trade the tablet. The visitor becomes the guide.</p>
       <div class="spacer"></div>
@@ -276,8 +552,9 @@ function speak(text){
 }
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function warmStart(){
-  wu={phase:'play', order:shuffle(PLACES.map(p=>p.id)), i:0, found:[], wrong:null};
-  render(); speak(byId(wu.order[0]).name);
+  if(M.build&&places().length<2) return render();
+  wu={phase:'play', order:shuffle(places().map(p=>p.id)), i:0, found:[], wrong:null};
+  walkerHome(); render(); speak(byId(wu.order[0]).name);
 }
 function warmListen(){ if(wu.phase==='play') speak(byId(wu.order[wu.i]).name); }
 let nextTimer=null;
@@ -285,7 +562,7 @@ function warmTap(id){
   if(wu.phase!=='play') return;
   const want=wu.order[wu.i];
   if(id===want){
-    wu.found.push(id); wu.i++; wu.wrong=null;
+    wu.found.push(id); wu.i++; wu.wrong=null; walkTo(byId(id));
     if(wu.i>=wu.order.length){ wu.phase='done'; render(); return; }
     render();
     clearTimeout(nextTimer);
@@ -294,8 +571,17 @@ function warmTap(id){
     wu.wrong=id; render(); setTimeout(warmListen,500);
   }
 }
+function needSetup(m){
+  if(!M.build||places().length>=2) return false;
+  $('role').className=m==='warm'?'warm':''; $('role').textContent=m==='warm'?'Warm-up':'Guide';
+  $('say').textContent='First, put the place names on the map.';
+  $('panel').innerHTML=`<h2>Build a School</h2><p class="big">The rooms have no names yet.</p><p class="hint">Put at least 2 names on the map. Then come back.</p><div class="spacer"></div><button id="setup">Put names on the map</button>`;
+  $('setup').addEventListener('click',()=>setMode('make'));
+  return true;
+}
 function renderWarm(){
   const role=$('role'), say=$('say'), panel=$('panel');
+  if(needSetup('warm')) return;
   role.className='warm'; role.textContent='Warm-up';
   document.querySelectorAll('.place').forEach(g=>{
     g.classList.remove('sel','win','dim');
@@ -306,7 +592,7 @@ function renderWarm(){
     panel.innerHTML=`
       <h2>Pointing game</h2>
       <p class="big">Listen. Touch the place.</p>
-      <p class="hint">You will hear 15 places, one at a time.</p>
+      <p class="hint">You will hear ${places().length} places, one at a time.</p>
       <div class="spacer"></div>
       <button id="go">Start</button>`;
     $('go').addEventListener('click',warmStart);
@@ -315,7 +601,7 @@ function renderWarm(){
     const show=!canSpeak();
     panel.innerHTML=`
       <h2>Place ${wu.i+1} of ${wu.order.length}</h2>
-      ${show?`<p class="big" id="word">${byId(wu.order[wu.i]).name}</p>`:'<p class="big">Where is it?</p>'}
+      ${show?`<p class="big" id="word">${esc(byId(wu.order[wu.i]).name)}</p>`:'<p class="big">Where is it?</p>'}
       ${wu.wrong?'<div class="msg try" id="try">Try again!</div>':''}
       <div class="spacer"></div>
       <button id="listen">Listen again</button>`;
@@ -323,7 +609,7 @@ function renderWarm(){
   } else {
     say.textContent='Great listening!';
     panel.innerHTML=`
-      <h2>15 of 15</h2>
+      <h2>${wu.order.length} of ${wu.order.length}</h2>
       <div class="msg yes" id="done">All done!</div>
       <p class="hint">Now try the Pair Round.</p>
       <div class="spacer"></div>
@@ -331,24 +617,470 @@ function renderWarm(){
     $('again').addEventListener('click',warmStart);
   }
 }
+
+/* ---------- Walking character (drawings from Pino Sensei – Direction Adventure) ---------- */
+const CHARACTERS=[
+ {id:'pino',name:'Patrick',g:'boy',style:'pino',skin:'#f4bd90',line:'#a76849',hair:'#292d39',acc:'#2677b2',acc2:'#18558b',top:'#f47c38',topLine:'#a84e26',pattern:'pocket',pat:'#ffb35c',legs:'#263e83',shoes:'#3a2a22',bag:'#2677b2',bg:'#ffe9a8'},
+ {id:'kenta',name:'Kenta',g:'boy',style:'spiky',skin:'#f8cfa8',line:'#b07a55',hair:'#3b2416',top:'#e8443a',topLine:'#9e2a22',pattern:'hoodie',pat:'#ffffff',legs:'#3b3f4a',shoes:'#f4f4f4',bag:'#ffc93c',bg:'#ffd9d4'},
+ {id:'leo',name:'Leo',g:'boy',style:'cap',skin:'#e0a477',line:'#8f5a38',hair:'#1d1d22',acc:'#2e9d4f',acc2:'#1d6b34',top:'#ffffff',topLine:'#7b93a8',pattern:'stripes',pat:'#2e9d4f',legs:'#5a6c8a',shoes:'#e84a3a',bag:'#e84a3a',bg:'#d8f5df'},
+ {id:'sora',name:'Sora',g:'boy',style:'curly',glasses:true,skin:'#c98a5e',line:'#7a4e30',hair:'#2b1a10',top:'#3a8de0',topLine:'#1f5b9a',pattern:'star',pat:'#ffe066',legs:'#2f3a56',shoes:'#ff8c2a',bag:'#ff8c2a',bg:'#d6e9ff'},
+ {id:'riku',name:'Riku',g:'boy',style:'sidepart',skin:'#fbd6b8',line:'#b5866a',hair:'#8a4b1f',top:'#7fd0ff',topLine:'#3e8ec4',pattern:'overalls',pat:'#3f6fd8',legs:'#3f6fd8',shoes:'#5b3a29',bag:'#ffb000',bg:'#fff1b8'},
+ {id:'hana',name:'Hana',g:'girl',style:'twintails',skin:'#f8cfa8',line:'#b07a55',hair:'#2a1f1a',acc:'#ff5fa2',top:'#ff8fc1',topLine:'#c4507f',pattern:'heart',pat:'#ffffff',skirt:'#ff6fae',legs:'#ffffff',shoes:'#d93a7a',bag:'#ffd23f',bg:'#ffe0ef'},
+ {id:'yuki',name:'Yuki',g:'girl',style:'bob',skin:'#fbd6b8',line:'#b5866a',hair:'#3a2a20',acc:'#ff4d6d',top:'#ffffff',topLine:'#7b93a8',pattern:'sailor',pat:'#ff4d6d',collar:'#24407a',skirt:'#24407a',legs:'#f2f2f2',shoes:'#2a2a2a',bag:'#ff4d6d',bg:'#e3ecff'},
+ {id:'mia',name:'Mia',g:'girl',style:'ponytail',skin:'#e0a477',line:'#8f5a38',hair:'#a0522d',acc:'#8f5bd6',top:'#b48cff',topLine:'#6f4bb8',pattern:'flower',pat:'#ffffff',legs:'#4b3b8f',shoes:'#ffffff',bag:'#29c4a9',bg:'#eee3ff'},
+ {id:'emi',name:'Emi',g:'girl',style:'long',skin:'#c98a5e',line:'#7a4e30',hair:'#1f1a2e',acc:'#ff8c2a',top:'#ffd23f',topLine:'#c99a00',pattern:'belt',pat:'#ff8c2a',skirt:'#ffd23f',legs:'#ff8c2a',shoes:'#8a3b12',bag:'#3a8de0',bg:'#fff3c4'},
+ {id:'rin',name:'Rin',g:'girl',style:'buns',skin:'#f4bd90',line:'#a76849',hair:'#4a2b1a',acc:'#29c4a9',top:'#ffffff',topLine:'#8aa0b5',pattern:'pinafore',pat:'#29c4a9',skirt:'#29c4a9',legs:'#ffd6e0',shoes:'#e84a3a',bag:'#ff8c2a',bg:'#d6f7f1'}
+];
+const GIRL_SIDE=c=>'<path d="M19 20 Q15 1 33 1 Q47 1 47 12 Q41 9 36 12 Q31 15 28 21Z" fill="'+c.hair+'"/>';
+const TAILS=c=>'<g fill="'+c.hair+'"><path d="M15 12 Q4 16 6 30 Q8 38 12 40 Q11 30 17 22Z"/><path d="M45 12 Q56 16 54 30 Q52 38 48 40 Q49 30 43 22Z"/></g>';
+const BOW=(c,x,y)=>'<g fill="'+c.acc+'"><path d="M'+x+' '+y+' l-7 -4 l1 9Z"/><path d="M'+x+' '+y+' l7 -4 l-1 9Z"/><circle cx="'+x+'" cy="'+(y+.5)+'" r="2.2"/></g>';
+// Each hairstyle is drawn separately for the front (f), back (b) and side (s) views; fb/sb are parts behind the body.
+const HAIR={
+ pino:c=>({f:'<path d="M15 17 Q11 -1 30 1 Q49 -1 45 17 Q37 9 30 12 Q23 9 15 17" fill="'+c.hair+'"/><path d="M16 10 Q30 -1 44 10" stroke="'+c.acc2+'" stroke-width="5" fill="none"/><path d="M14 13 Q30 8 46 13" stroke="'+c.acc+'" stroke-width="5" fill="none"/>',
+  b:'<circle cx="30" cy="17" r="15" fill="'+c.hair+'"/><path d="M14 13 Q30 4 46 13" stroke="'+c.acc+'" stroke-width="6" fill="none"/>',
+  s:'<path d="M19 19 Q15 1 33 1 Q47 1 47 11 Q39 8 33 11 Q29 14 27 21 Z" fill="'+c.hair+'"/><path d="M18 12 Q33 3 47 10" stroke="'+c.acc+'" stroke-width="5" fill="none"/>'}),
+ spiky:c=>({f:'<path d="M14 19 Q11 8 17 5 L16 -1 L23 3 L27 -3 L31 2 L36 -3 L38 3 L45 0 L43 6 Q49 10 46 19 Q42 11 36 12 L33 8 L30 12 L25 8 L22 13 Q17 13 14 19Z" fill="'+c.hair+'"/>',
+  b:'<circle cx="30" cy="17" r="15" fill="'+c.hair+'"/><path d="M15 12 L14 3 L21 6 L24 -1 L30 4 L36 -2 L39 5 L46 2 L45 12Z" fill="'+c.hair+'"/>',
+  s:'<path d="M18 20 Q15 7 20 4 L18 -1 L25 2 L28 -3 L32 1 L37 -2 L38 3 L45 2 L44 7 Q48 9 47 12 Q40 9 34 12 Q29 14 27 21Z" fill="'+c.hair+'"/>'}),
+ cap:c=>({f:'<path d="M15 20 Q14 13 17 11 H43 Q46 13 45 20 Q42 14 30 14 Q18 14 15 20Z" fill="'+c.hair+'"/><path d="M14 13 Q14 0 30 0 Q46 0 46 13Z" fill="'+c.acc+'"/><circle cx="30" cy="1" r="2" fill="'+c.acc2+'"/><path d="M12 13 Q30 19 48 13 Q47 10 46 10 Q30 15 14 10 Q13 10 12 13Z" fill="'+c.acc2+'"/>',
+  b:'<circle cx="30" cy="17" r="15" fill="'+c.hair+'"/><path d="M14 14 Q14 0 30 0 Q46 0 46 14Z" fill="'+c.acc+'"/><path d="M25 10 H35 V14 H25Z" fill="'+c.acc2+'"/>',
+  s:'<path d="M19 21 Q17 12 21 10 H45 Q47 12 46 14 Q38 12 31 14 Q28 16 27 21Z" fill="'+c.hair+'"/><path d="M18 12 Q18 0 33 0 Q47 0 47 12Z" fill="'+c.acc+'"/><path d="M44 9 L57 11 Q58 13 56 14 L44 13Z" fill="'+c.acc2+'"/>'}),
+ curly:c=>({f:'<g fill="'+c.hair+'"><circle cx="16" cy="14" r="5"/><circle cx="18" cy="7" r="5.5"/><circle cx="24" cy="3" r="5.5"/><circle cx="31" cy="2" r="5.5"/><circle cx="38" cy="4" r="5.5"/><circle cx="43" cy="9" r="5"/><circle cx="44" cy="15" r="4"/><path d="M15 15 Q30 4 45 15 L44 10 Q30 0 16 10Z"/></g>',
+  b:'<g fill="'+c.hair+'"><circle cx="30" cy="17" r="15"/><circle cx="16" cy="12" r="5"/><circle cx="20" cy="5" r="5.5"/><circle cx="28" cy="2" r="5.5"/><circle cx="36" cy="3" r="5.5"/><circle cx="43" cy="8" r="5"/><circle cx="45" cy="16" r="4.5"/><circle cx="15" cy="20" r="4.5"/><circle cx="20" cy="27" r="4"/><circle cx="40" cy="27" r="4"/><circle cx="45" cy="23" r="4"/></g>',
+  s:'<g fill="'+c.hair+'"><circle cx="21" cy="14" r="5.5"/><circle cx="23" cy="6" r="5.5"/><circle cx="30" cy="2.5" r="5.5"/><circle cx="38" cy="2.5" r="5.5"/><circle cx="44" cy="7" r="4.5"/><circle cx="20" cy="21" r="4.5"/><path d="M19 22 Q17 6 33 3 Q46 3 47 10 Q39 8 33 11 Q29 14 27 21Z"/></g>'}),
+ sidepart:c=>({f:'<path d="M15 18 Q11 0 30 1 Q49 0 45 18 Q44 10 39 8 Q28 14 17 11 Q15 14 15 18Z" fill="'+c.hair+'"/><path d="M37 3 Q35 7 39 8" stroke="#ffffff55" stroke-width="1.2" fill="none"/>',
+  b:'<circle cx="30" cy="17" r="15" fill="'+c.hair+'"/><path d="M17 25 Q30 29 43 25" stroke="#00000022" stroke-width="2" fill="none"/>',
+  s:'<path d="M19 19 Q15 1 33 1 Q47 1 47 11 Q39 8 33 11 Q29 14 27 21 Z" fill="'+c.hair+'"/>'}),
+ twintails:c=>({fb:TAILS(c),f:'<path d="M15 18 Q12 0 30 1 Q48 0 45 18 Q42 10 37 12 Q34 7 30 11 Q26 7 23 12 Q18 10 15 18Z" fill="'+c.hair+'"/><circle cx="15" cy="13" r="3" fill="'+c.acc+'"/><circle cx="45" cy="13" r="3" fill="'+c.acc+'"/>',
+  b:TAILS(c)+'<circle cx="30" cy="17" r="15" fill="'+c.hair+'"/><path d="M30 3 V31" stroke="#ffffff33" stroke-width="1.3"/><circle cx="15" cy="13" r="3" fill="'+c.acc+'"/><circle cx="45" cy="13" r="3" fill="'+c.acc+'"/>',ears:false,
+  sb:'<path d="M22 9 Q8 14 10 30 Q12 38 16 40 Q15 30 24 20Z" fill="'+c.hair+'"/>',s:GIRL_SIDE(c)+'<circle cx="21" cy="11" r="3" fill="'+c.acc+'"/>'}),
+ bob:c=>({f:'<path d="M13 23 Q10 1 30 1 Q50 1 47 23 L42 24 Q44 13 37 10 Q28 14 18 10 Q15 15 18 24Z" fill="'+c.hair+'"/>'+BOW(c,40,4),
+  b:'<path d="M13 24 Q12 1 30 1 Q48 1 47 24 Q30 28 13 24Z" fill="'+c.hair+'"/>'+BOW(c,40,4),ears:false,
+  s:'<path d="M18 25 Q13 1 33 1 Q48 1 47 12 Q41 9 36 12 Q32 16 33 25Z" fill="'+c.hair+'"/>'+BOW(c,30,3),sideEar:false}),
+ ponytail:c=>({f:'<path d="M27 1 Q30 -6 33 1Z" fill="'+c.hair+'"/><path d="M15 18 Q12 0 30 1 Q48 0 45 18 Q38 9 30 10 Q22 9 15 18Z" fill="'+c.hair+'"/><circle cx="30" cy="1" r="3" fill="'+c.acc+'"/>',
+  b:'<circle cx="30" cy="17" r="15" fill="'+c.hair+'"/><path d="M26 6 Q20 26 30 40 Q40 26 34 6Z" fill="'+c.hair+'" stroke="#00000022"/><circle cx="30" cy="6" r="3.5" fill="'+c.acc+'"/>',
+  sb:'<path d="M24 5 Q8 10 11 32 Q17 26 25 12Z" fill="'+c.hair+'"/>',s:GIRL_SIDE(c)+'<circle cx="24" cy="5" r="3.5" fill="'+c.acc+'"/>'}),
+ long:c=>({fb:'<path d="M13 17 Q12 1 30 1 Q48 1 47 17 L49 42 Q40 45 30 44 Q20 45 11 42Z" fill="'+c.hair+'"/>',
+  f:'<path d="M15 17 Q13 2 30 2 Q47 2 45 17 Q40 9 30 9 Q20 9 15 17Z" fill="'+c.hair+'"/><path d="M15 10 Q30 0 45 10" stroke="'+c.acc+'" stroke-width="3.5" fill="none"/>',
+  b:'<path d="M14 17 Q14 1 30 1 Q46 1 46 17 L47 43 Q30 47 13 43Z" fill="'+c.hair+'"/><path d="M15 10 Q30 0 45 10" stroke="'+c.acc+'" stroke-width="3.5" fill="none"/>',ears:false,
+  sb:'<path d="M22 8 Q13 22 15 43 L29 43 Q27 26 31 12Z" fill="'+c.hair+'"/>',s:GIRL_SIDE(c)+'<path d="M20 10 Q33 0 46 8" stroke="'+c.acc+'" stroke-width="3.5" fill="none"/>',sideEar:false}),
+ buns:c=>({fb:'<g fill="'+c.hair+'"><circle cx="17" cy="4" r="6"/><circle cx="43" cy="4" r="6"/></g><g fill="'+c.acc+'"><rect x="14" y="7" width="7" height="3" rx="1.5"/><rect x="39" y="7" width="7" height="3" rx="1.5"/></g>',
+  f:'<path d="M15 17 Q12 2 30 2 Q48 2 45 17 Q38 10 30 10 Q22 10 15 17Z" fill="'+c.hair+'"/>',
+  b:'<g fill="'+c.hair+'"><circle cx="17" cy="4" r="6"/><circle cx="43" cy="4" r="6"/><circle cx="30" cy="17" r="15"/></g><g fill="'+c.acc+'"><rect x="14" y="7" width="7" height="3" rx="1.5"/><rect x="39" y="7" width="7" height="3" rx="1.5"/></g>',
+  sb:'<circle cx="26" cy="1" r="6" fill="'+c.hair+'"/><rect x="23" y="5" width="7" height="3" rx="1.5" fill="'+c.acc+'"/>',s:GIRL_SIDE(c)})
+};
+function torsoFront(c){
+ let t='<rect x="16" y="27" width="28" height="27" rx="8" fill="'+c.top+'" stroke="'+c.topLine+'" stroke-width="2"/>';
+ const p=c.pattern,P=c.pat;
+ if(p==='pocket')t+='<rect x="24" y="33" width="12" height="15" rx="3" fill="'+P+'"/>';
+ if(p==='hoodie')t+='<path d="M21 28 Q30 34 39 28" stroke="'+c.topLine+'" stroke-width="2" fill="none"/><path d="M27 30 V37 M33 30 V37" stroke="'+P+'" stroke-width="1.6" stroke-linecap="round"/><rect x="21" y="42" width="18" height="8" rx="3" fill="'+c.topLine+'" opacity=".35"/>';
+ if(p==='stripes')t+='<g fill="'+P+'"><rect x="17" y="33" width="26" height="3.5"/><rect x="17" y="40" width="26" height="3.5"/><rect x="17" y="47" width="26" height="3.5"/></g>';
+ if(p==='star')t+='<path d="M30 32 L32.4 37 L38 37.6 L33.8 41.2 L35 46.6 L30 43.8 L25 46.6 L26.2 41.2 L22 37.6 L27.6 37Z" fill="'+P+'"/>';
+ if(p==='overalls')t+='<path d="M21 36 H39 V54 H21Z" fill="'+P+'" stroke="#00000030"/><path d="M21 37 L19 28 M39 37 L41 28" stroke="'+P+'" stroke-width="3"/><circle cx="23.5" cy="39" r="1.3" fill="#fff"/><circle cx="36.5" cy="39" r="1.3" fill="#fff"/><rect x="26" y="42" width="8" height="6" rx="1.5" fill="#00000020"/>';
+ if(p==='heart')t+='<path d="M30 40 Q22 34 25 30.5 Q27.5 28.5 30 31.5 Q32.5 28.5 35 30.5 Q38 34 30 40Z" fill="'+P+'"/>';
+ if(p==='flower')t+='<g fill="'+P+'"><circle cx="30" cy="35" r="2.6"/><circle cx="34" cy="38" r="2.6"/><circle cx="32.5" cy="42.5" r="2.6"/><circle cx="27.5" cy="42.5" r="2.6"/><circle cx="26" cy="38" r="2.6"/></g><circle cx="30" cy="39" r="2" fill="#ffd23f"/>';
+ if(c.skirt)t+='<path d="M13 56 L18 41 H42 L47 56 Q30 59 13 56Z" fill="'+c.skirt+'" stroke="'+c.topLine+'" stroke-width="1.5"/>';
+ if(p==='sailor')t+='<path d="M18 29 L30 38 L42 29 L42 33 L30 42 L18 33Z" fill="'+c.collar+'"/><path d="M27 40 L30 46 L33 40Z" fill="'+P+'"/>';
+ if(p==='belt')t+='<rect x="17" y="39" width="26" height="3.5" fill="'+P+'"/><circle cx="30" cy="40.7" r="2.4" fill="#fff" stroke="'+P+'"/>';
+ if(p==='pinafore')t+='<rect x="22" y="32" width="16" height="11" rx="2" fill="'+c.skirt+'"/><path d="M22 33 L19 28 M38 33 L41 28" stroke="'+c.skirt+'" stroke-width="3"/><circle cx="30" cy="37" r="2" fill="#fff"/>';
+ return t;
+}
+function torsoBack(c){
+ let t='<rect x="16" y="27" width="28" height="27" rx="8" fill="'+c.top+'" stroke="'+c.topLine+'" stroke-width="2"/>';
+ if(c.skirt)t+='<path d="M13 56 L18 41 H42 L47 56 Q30 59 13 56Z" fill="'+c.skirt+'" stroke="'+c.topLine+'" stroke-width="1.5"/>';
+ if(c.pattern==='sailor')t+='<rect x="18" y="28" width="24" height="8" rx="2" fill="'+c.collar+'"/>';
+ return t+'<rect x="20" y="30" width="20" height="21" rx="5" fill="'+c.bag+'" stroke="#00000035" stroke-width="1.5"/><rect x="23" y="38" width="14" height="6" rx="2" fill="#00000025"/>';
+}
+function torsoSide(c){
+ let t='<rect x="21" y="27" width="22" height="27" rx="7" fill="'+c.top+'" stroke="'+c.topLine+'" stroke-width="2"/>';
+ if(c.pattern==='stripes')t+='<g fill="'+c.pat+'"><rect x="22" y="33" width="20" height="3.5"/><rect x="22" y="40" width="20" height="3.5"/><rect x="22" y="47" width="20" height="3.5"/></g>';
+ if(c.pattern==='overalls')t+='<rect x="27" y="36" width="15" height="18" fill="'+c.pat+'"/><path d="M29 37 L31 28" stroke="'+c.pat+'" stroke-width="3"/>';
+ if(c.skirt)t+='<path d="M18 56 L22 41 H42 L46 56 Q32 59 18 56Z" fill="'+c.skirt+'" stroke="'+c.topLine+'" stroke-width="1.5"/>';
+ if(c.pattern==='belt')t+='<rect x="22" y="39" width="20" height="3.5" fill="'+c.pat+'"/>';
+ if(c.pattern==='pinafore')t+='<rect x="30" y="32" width="12" height="11" rx="2" fill="'+c.skirt+'"/>';
+ if(c.pattern==='sailor')t+='<path d="M21 29 H31 L27 37 H21Z" fill="'+c.collar+'"/>';
+ return t+'<rect x="15" y="30" width="8" height="18" rx="3" fill="'+c.bag+'" stroke="#00000035" stroke-width="1.5"/>';
+}
+const svgVB=(inner,vb)=>'<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+inner+'</svg>';
+const POSE_CACHE={};
+function posesOf(c){
+ if(POSE_CACHE[c.id])return POSE_CACHE[c.id];
+ const H=HAIR[c.style](c),girl=c.g==='girl',sleeve=c.top;
+ const shadow='<ellipse cx="30" cy="66" rx="18" ry="4" fill="#355267" opacity=".25"/>';
+ const shoe=(cx)=>'<ellipse cx="'+cx+'" cy="64" rx="5.5" ry="2.8" fill="'+c.shoes+'" stroke="#00000045" stroke-width=".8"/>';
+ const legsFB='<g class="leg leg-a"><rect x="20" y="45" width="9" height="18" rx="3" fill="'+c.legs+'" stroke="#00000025" stroke-width=".8"/>'+shoe(24.5)+'</g><g class="leg leg-b"><rect x="31" y="45" width="9" height="18" rx="3" fill="'+c.legs+'" stroke="#00000025" stroke-width=".8"/>'+shoe(35.5)+'</g>';
+ const arm=x=>'<rect x="'+x+'" y="29" width="8" height="19" rx="4" fill="'+c.skin+'" stroke="'+c.line+'" stroke-width="1.5"/><rect x="'+x+'" y="28" width="8" height="8" rx="3" fill="'+sleeve+'" stroke="'+c.topLine+'" stroke-width=".8"/>';
+ const armsFB='<g class="arm arm-a">'+arm(9)+'</g><g class="arm arm-b">'+arm(43)+'</g>';
+ const head='<circle cx="30" cy="17" r="15" fill="'+c.skin+'" stroke="'+c.line+'" stroke-width="1.5"/>';
+ const eye=x=>'<circle cx="'+x+'" cy="19" r="'+(girl?2.1:1.9)+'" fill="#252a33"/><circle cx="'+(x+.7)+'" cy="18.3" r=".7" fill="#fff"/>';
+ const face=eye(24)+eye(36)+(girl?'<path d="M21.8 17.6 L20.6 16.4 M38.2 17.6 L39.4 16.4" stroke="#252a33" stroke-width="1" stroke-linecap="round"/>':'')+
+  '<ellipse cx="20.5" cy="23.5" rx="2.6" ry="1.5" fill="#ff7b8a" opacity=".4"/><ellipse cx="39.5" cy="23.5" rx="2.6" ry="1.5" fill="#ff7b8a" opacity=".4"/><path d="M26 25 Q30 28.5 34 25" stroke="#9b4e40" stroke-width="1.7" fill="none" stroke-linecap="round"/>';
+ const glassesF=c.glasses?'<g fill="none" stroke="#2b2b33" stroke-width="1.4"><circle cx="24" cy="19" r="4.2"/><circle cx="36" cy="19" r="4.2"/><path d="M28.2 19 H31.8 M19.8 18 L15.5 17 M40.2 18 L44.5 17"/></g>':'';
+ const ears=H.ears===false?'':'<circle cx="15.5" cy="19" r="3" fill="'+c.skin+'" stroke="'+c.line+'"/><circle cx="44.5" cy="19" r="3" fill="'+c.skin+'" stroke="'+c.line+'"/>';
+ const front=shadow+(H.fb||'')+legsFB+armsFB+torsoFront(c)+head+H.f+face+glassesF;
+ const back=shadow+legsFB+armsFB+torsoBack(c)+ears+H.b;
+ const side='<ellipse cx="31" cy="66" rx="15" ry="4" fill="#355267" opacity=".25"/>'+
+  '<g class="leg leg-b"><rect x="27" y="45" width="9" height="18" rx="3" fill="'+c.legs+'"/><rect x="27" y="45" width="9" height="18" rx="3" fill="#000" opacity=".18"/><ellipse cx="34" cy="64" rx="6.5" ry="2.8" fill="'+c.shoes+'"/><ellipse cx="34" cy="64" rx="6.5" ry="2.8" fill="#000" opacity=".2"/></g>'+
+  '<g class="arm arm-b"><rect x="28" y="29" width="7" height="18" rx="3.5" fill="'+c.skin+'"/><rect x="28" y="29" width="7" height="18" rx="3.5" fill="#000" opacity=".15"/><rect x="28" y="28" width="7" height="8" rx="3" fill="'+sleeve+'"/></g>'+
+  '<g class="leg leg-a"><rect x="27" y="45" width="9" height="18" rx="3" fill="'+c.legs+'" stroke="#00000025" stroke-width=".8"/><ellipse cx="34" cy="64" rx="6.5" ry="2.8" fill="'+c.shoes+'" stroke="#00000045" stroke-width=".8"/></g>'+
+  torsoSide(c)+(H.sb||'')+
+  '<g class="arm arm-a"><rect x="28" y="29" width="7" height="19" rx="3.5" fill="'+c.skin+'" stroke="'+c.line+'" stroke-width="1.5"/><rect x="28" y="28" width="7" height="8" rx="3" fill="'+sleeve+'" stroke="'+c.topLine+'" stroke-width=".8"/></g>'+
+  '<ellipse cx="33" cy="17" rx="14" ry="15" fill="'+c.skin+'" stroke="'+c.line+'" stroke-width="1.5"/>'+H.s+
+  (H.sideEar===false?'':'<circle cx="28.5" cy="19" r="3" fill="'+c.skin+'" stroke="'+c.line+'" stroke-width="1"/>')+
+  '<circle cx="41" cy="18" r="2" fill="#252a33"/><circle cx="41.6" cy="17.4" r=".7" fill="#fff"/>'+(girl?'<path d="M42.6 16.3 L44 15" stroke="#252a33" stroke-width="1" stroke-linecap="round"/>':'')+
+  '<path d="M46 19 L48.5 22 L46 23" fill="'+c.skin+'" stroke="'+c.line+'" stroke-width="1"/><ellipse cx="38.5" cy="23.5" rx="2.4" ry="1.4" fill="#ff7b8a" opacity=".4"/><path d="M44 27 Q41 29 38 27" stroke="#9b543f" stroke-width="1.4" fill="none" stroke-linecap="round"/>'+
+  (c.glasses?'<g fill="none" stroke="#2b2b33" stroke-width="1.4"><circle cx="41" cy="18" r="4.2"/><path d="M36.8 17.5 L28 16.5"/></g>':'');
+ const VB='0 0 60 72';
+ return POSE_CACHE[c.id]={down:svgVB(front,VB),up:svgVB(back,VB),right:svgVB(side,VB),
+  left:svgVB('<g transform="translate(60 0) scale(-1 1)">'+side+'</g>',VB), // its own left-facing drawing; the map character is never rotated
+  avatar:svgVB('<rect x="-10" y="-10" width="80" height="80" fill="'+c.bg+'"/>'+front,'5 -5 50 50')};
+}
+
+const charById=id=>CHARACTERS.find(c=>c.id===id)||CHARACTERS[0];
+const CHAR_KEY='schoolTour.char.v1';
+let charId='pino';
+try{ const v=localStorage.getItem(CHAR_KEY); if(CHARACTERS.some(c=>c.id===v)) charId=v; }catch(e){}
+let POSES=posesOf(charById(charId));
+const nest=svg=>svg.replace('<svg ','<svg x="-20" y="-44" width="40" height="48" overflow="visible" ');
+
+/* Hallway paths: every hall is a straight line; rooms join the hall in front of their door. */
+let G=new Map();
+const key=(x,y)=>Math.round(x)+','+Math.round(y);
+function doorPt(p){ const cx=p.x+p.w/2, cy=p.y+p.h/2; return ({r:[p.x+p.w,cy],l:[p.x,cy],b:[cx,p.y+p.h],t:[p.x+44,p.y]})[p.door]||[cx,cy]; }
+function anchorOf(p){
+  if(p.hall) return p.hall;
+  const [px,py]=doorPt(p); let best=null, bd=1e9;
+  for(const s of M.halls){
+    if((p.door==='r'||p.door==='l') && s.x!==undefined && py>=s.y0 && py<=s.y1){ const d=p.door==='r'?s.x-px:px-s.x; if(d>=0&&d<bd){bd=d;best=[s.x,py]} }
+    if((p.door==='b'||p.door==='t') && s.y!==undefined && px>=s.x0 && px<=s.x1){ const d=p.door==='b'?s.y-py:py-s.y; if(d>=0&&d<bd){bd=d;best=[px,s.y]} }
+  }
+  return best||M.start;
+}
+const faceOf=p=>p.face||({r:'left',l:'right',b:'up',t:'down'})[p.door]||'down';
+function buildGraph(){
+  const pts=[], add=(x,y)=>pts.push([x,y]), V=M.halls.filter(s=>s.x!==undefined), H=M.halls.filter(s=>s.y!==undefined);
+  V.forEach(s=>{add(s.x,s.y0);add(s.x,s.y1)}); H.forEach(s=>{add(s.x0,s.y);add(s.x1,s.y)});
+  V.forEach(a=>H.forEach(b=>{ if(a.x>=b.x0&&a.x<=b.x1&&b.y>=a.y0&&b.y<=a.y1) add(a.x,b.y); }));
+  add(...M.start); (M.rooms||M.places).forEach(p=>add(...anchorOf(p))); M.slots.forEach(sl=>add(sl.x+sl.w/2,M.slotY));
+  G=new Map();
+  const link=(a,b)=>{ const ka=key(...a), kb=key(...b); if(ka===kb) return; const d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+    if(!G.has(ka)) G.set(ka,{p:a,n:[]}); if(!G.has(kb)) G.set(kb,{p:b,n:[]}); G.get(ka).n.push([kb,d]); G.get(kb).n.push([ka,d]); };
+  M.halls.forEach(s=>{
+    const on=pts.filter(q=>s.x!==undefined ? Math.abs(q[0]-s.x)<1&&q[1]>=s.y0-1&&q[1]<=s.y1+1 : Math.abs(q[1]-s.y)<1&&q[0]>=s.x0-1&&q[0]<=s.x1+1)
+      .sort((a,b)=>s.x!==undefined?a[1]-b[1]:a[0]-b[0]);
+    for(let i=0;i+1<on.length;i++) link(on[i],on[i+1]);
+  });
+}
+function route(a,b){
+  const ka=key(...a), kb=key(...b);
+  if(!G.has(ka)||!G.has(kb)) return [a,b];
+  const dist=new Map([[ka,0]]), prev=new Map(), todo=new Set(G.keys());
+  while(todo.size){
+    let u=null,ud=Infinity; for(const k of todo){ const d=dist.has(k)?dist.get(k):Infinity; if(d<ud){ud=d;u=k} }
+    if(u===null||u===kb) break; todo.delete(u);
+    for(const [v,w] of G.get(u).n){ const nd=ud+w; if(nd<(dist.has(v)?dist.get(v):Infinity)){ dist.set(v,nd); prev.set(v,u); } }
+  }
+  if(!dist.has(kb)) return [a,b];
+  const out=[]; for(let k=kb;k;k=prev.get(k)) out.unshift(G.get(k).p);
+  return out;
+}
+
+const onHall=(s,x,y)=>s.x!==undefined ? Math.abs(x-s.x)<1.5&&y>=s.y0-1.5&&y<=s.y1+1.5 : Math.abs(y-s.y)<1.5&&x>=s.x0-1.5&&x<=s.x1+1.5;
+const hallsAt=(x,y)=>M.halls.filter(s=>onHall(s,x,y));
+const plen=pts=>{let L=0;for(let i=0;i+1<pts.length;i++)L+=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);return L};
+function routeFrom(a,b){
+  if(G.has(key(...a))) return route(a,b);
+  let best=null,bl=Infinity;
+  hallsAt(...a).forEach(s=>{
+    const along=p=>s.x!==undefined?p[1]:p[0], here=along(a);
+    const ns=[...G.values()].map(n=>n.p).filter(p=>onHall(s,...p));
+    const lo=ns.filter(p=>along(p)<here).sort((p,q)=>along(q)-along(p))[0], hi=ns.filter(p=>along(p)>here).sort((p,q)=>along(p)-along(q))[0];
+    [lo,hi].filter(Boolean).forEach(n=>{ const r=[a].concat(route(n,b)), L=plen(r); if(L<bl){bl=L;best=r} });
+  });
+  return best||[a,b];
+}
+const wk={x:0,y:0,pose:'',raf:0,mraf:0,held:null,last:0};
+const rAF=f=>window.requestAnimationFrame?requestAnimationFrame(f):setTimeout(()=>f(performance.now()),16);
+const cAF=id=>{ if(window.cancelAnimationFrame) cancelAnimationFrame(id); clearTimeout(id); };
+const wEl=()=>$('walker');
+function setPose(d,force){
+  if(!force&&wk.pose===d) return; wk.pose=d;
+  const el=wEl(); el.querySelector('.person').innerHTML=nest(POSES[d]);
+  const h=d==='left'||d==='right'; el.classList.toggle('h',h); el.classList.toggle('v',!h);
+}
+function placeWalker(x,y){ wk.x=x; wk.y=y; wEl().setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`); }
+function walkerHome(){ stopManual(); cAF(wk.raf); wEl().classList.remove('walking'); placeWalker(...M.start); setPose('down'); }
+function walkTo(p){
+  stopManual(); cAF(wk.raf);
+  const pts=routeFrom([wk.x,wk.y],anchorOf(p)), seg=[];
+  let total=0; for(let i=0;i+1<pts.length;i++){ const L=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]); if(L>0){ seg.push({a:pts[i],b:pts[i+1],L}); total+=L; } }
+  const el=wEl(), face=faceOf(p);
+  if(!total){ setPose(face); return; }
+  const dur=Math.min(total/460,2.4)*1000, t0=performance.now();
+  el.classList.add('walking');
+  const step=now=>{
+    let d=Math.min(1,(now-t0)/dur)*total, s=seg[0];
+    for(s of seg){ if(d<=s.L) break; d-=s.L; }
+    const f=Math.min(1,d/s.L), dx=s.b[0]-s.a[0], dy=s.b[1]-s.a[1];
+    placeWalker(s.a[0]+dx*f, s.a[1]+dy*f);
+    setPose(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+    if(now-t0<dur) wk.raf=rAF(step);
+    else { const e=pts[pts.length-1]; placeWalker(e[0],e[1]); el.classList.remove('walking'); setPose(face); }
+  };
+  wk.raf=rAF(step);
+}
+
+/* Arrow buttons: tap a new arrow to turn, hold the same arrow to walk along the halls */
+const DV={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}, PACE=170, ASSIST=60;
+function roomAhead(x,y,d){
+  const vert=d==='up'||d==='down', sg=DV[d][0]+DV[d][1]; let best=0, hall=null;
+  hallsAt(x,y).forEach(s=>{ if(vert!==(s.x!==undefined)) return; const lim=vert?(sg>0?s.y1-y:y-s.y0):(sg>0?s.x1-x:x-s.x0); if(lim>best){ best=lim; hall=s; } });
+  roomAhead.hall=hall;
+  return best;
+}
+function stepManual(d,dt){
+  const r=roomAhead(wk.x,wk.y,d), mv=PACE*dt;
+  if(r>.01){ const m=Math.min(r,mv), h=roomAhead.hall; placeWalker(h.x!==undefined?h.x:wk.x+DV[d][0]*m, h.y!==undefined?h.y:wk.y+DV[d][1]*m); setPose(d); return true; }
+  // near a corner: slide along this hall to the closest spot where the new way opens
+  let goal=null, gd=Infinity;
+  hallsAt(wk.x,wk.y).forEach(s=>[...G.values()].forEach(n=>{ const p=n.p, g=Math.hypot(p[0]-wk.x,p[1]-wk.y);
+    if(g>.5&&g<=ASSIST&&g<gd&&onHall(s,...p)&&roomAhead(...p,d)>.5){ goal=p; gd=g; } }));
+  if(!goal) return false;
+  const dx=goal[0]-wk.x, dy=goal[1]-wk.y, f=Math.min(1,mv/gd);
+  placeWalker(wk.x+dx*f, wk.y+dy*f);
+  setPose(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+  return true;
+}
+function stopManual(){
+  if(wk.mraf) cAF(wk.mraf); wk.mraf=0;
+  if(wk.held){ wk.held=null; wEl().classList.remove('walking'); }
+}
+function beginDir(d){
+  if(mode==='make'||!DV[d]) return;
+  if(wk.held===d) return;
+  stopManual(); cAF(wk.raf); wEl().classList.remove('walking');
+  if(wk.pose!==d){ setPose(d); return; }
+  wk.held=d; wk.last=performance.now();
+  const loop=now=>{
+    if(wk.held!==d) return;
+    const dt=Math.min(.1,Math.max(0,(now-wk.last)/1000)); wk.last=now;
+    const moved=stepManual(d,dt);
+    wEl().classList.toggle('walking',moved);
+    if(!moved&&wk.pose!==d) setPose(d);
+    wk.mraf=rAF(loop);
+  };
+  wk.mraf=rAF(loop);
+}
+function endDir(d){ if(!d||wk.held===d) stopManual(); }
+function wirePad(){
+  document.querySelectorAll('#pad .pd').forEach(b=>{
+    const d=b.dataset.dir;
+    b.addEventListener('pointerdown',e=>{ e.preventDefault(); try{b.setPointerCapture(e.pointerId)}catch(_){ } b.classList.add('pressed'); beginDir(d); });
+    const up=()=>{ b.classList.remove('pressed'); endDir(d); };
+    ['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,up));
+    b.addEventListener('contextmenu',e=>e.preventDefault());
+    b.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&!e.repeat){ e.preventDefault(); b.classList.add('pressed'); beginDir(d); } });
+    b.addEventListener('keyup',e=>{ if(e.key==='Enter'||e.key===' '){ b.classList.remove('pressed'); endDir(d); } });
+  });
+  const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+  document.addEventListener('keydown',e=>{ const d=keys[e.key]; if(!d||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||!$('charpick').hidden) return; e.preventDefault(); if(!e.repeat) beginDir(d); });
+  document.addEventListener('keyup',e=>{ const d=keys[e.key]; if(d) endDir(d); });
+  window.addEventListener('blur',()=>stopManual());
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) stopManual(); });
+}
+
+/* Character picker */
+function drawCharBtn(){ $('charbtn').innerHTML=posesOf(charById(charId)).avatar; $('charbtn').setAttribute('aria-label','Walker: '+charById(charId).name+'. Tap to change.'); }
+function openPicker(){
+  const box=$('charpick');
+  box.querySelector('.cp-grid').innerHTML=CHARACTERS.map(c=>`<button type="button" class="cp${c.id===charId?' on':''}" data-char="${c.id}" aria-label="${c.name}">${posesOf(c).down}<span>${c.name}</span></button>`).join('');
+  box.querySelectorAll('[data-char]').forEach(b=>b.addEventListener('click',()=>{
+    charId=b.dataset.char; try{localStorage.setItem(CHAR_KEY,charId)}catch(e){}
+    POSES=posesOf(charById(charId)); setPose(wk.pose||'down',true); drawCharBtn(); closePicker();
+  }));
+  box.hidden=false;
+}
+function closePicker(){ const box=$('charpick'); box.hidden=true; box.querySelector('.cp-grid').innerHTML=''; }
+
+/* Map tabs */
+function drawTabs(){
+  $('maptabs').innerHTML=MAP_IDS.map(id=>`<button type="button" role="tab" id="map-${id}" aria-selected="${id===mapId}" class="${id===mapId?'on':''}">${esc(MAPS[id].name)}</button>`).join('');
+  MAP_IDS.forEach(id=>$('map-'+id).addEventListener('click',()=>setMap(id)));
+}
+function setMap(id){
+  if(!MAPS[id]||id===mapId) return;
+  mapId=id; M=MAPS[id]; try{localStorage.setItem('schoolTour.map.v1',id)}catch(e){}
+  mine=loadMine(); placed=loadPlaced(); pickName=null; edit=null; ask=false; makeMsg='';
+  st={phase:'choose', pick:null, answer:null, tries:0, wrong:null, round:1};
+  wu={phase:'ready', order:[], i:0, found:[], wrong:null};
+  clearTimeout(nextTimer); try{speechSynthesis.cancel()}catch(e){}
+  buildGraph(); drawTabs(); drawMap(); walkerHome(); render();
+}
+
+/* ---------- Build a School: put names on rooms ---------- */
+let pickName=null, dragEnded=false, roomEls=new Map();
+function placeName(nid,rid){
+  const from=roomOf(nid), other=placed[rid];
+  if(from===rid){ pickName=null; return render(); }
+  if(from) delete placed[from];
+  if(other){ if(from) placed[from]=other; else delete placed[rid]; }
+  placed[rid]=nid; pickName=null; savePlaced();
+  changedPlaces([nid,other].filter(Boolean)); drawMap(); render();
+}
+function unplace(nid){
+  const r=roomOf(nid); if(!r) return;
+  delete placed[r]; pickName=null; savePlaced(); changedPlaces([nid]); drawMap(); render();
+}
+function roomTap(rid){
+  if(pickName) return placeName(pickName,rid);
+  if(placed[rid]){ pickName=placed[rid]; render(); }
+}
+function roomAt(cx,cy){
+  const svg=$('map'), m=svg.getScreenCTM&&svg.getScreenCTM(); if(!m) return null;
+  const pt=svg.createSVGPoint(); pt.x=cx; pt.y=cy; const p=pt.matrixTransform(m.inverse());
+  const r=M.rooms.find(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h); return r?r.rid:null;
+}
+function startDrag(e,nid,text,fromMap){
+  if(mode!=='make'||!M.build||(e.button!==undefined&&e.button>0)) return;
+  const sx=e.clientX, sy=e.clientY; let ghost=null, hot=null;
+  const mark=rid=>{ if(hot===rid) return; if(hot&&roomEls.get(hot)) roomEls.get(hot).classList.remove('hot'); hot=rid; if(hot&&roomEls.get(hot)) roomEls.get(hot).classList.add('hot'); };
+  const move=ev=>{
+    if(!ghost){ if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<8) return; ghost=document.createElement('div'); ghost.className='dragchip'; ghost.textContent=text; document.body.append(ghost); }
+    ev.preventDefault();
+    ghost.style.transform=`translate(${ev.clientX}px,${ev.clientY}px) translate(-50%,-120%)`;
+    mark(roomAt(ev.clientX,ev.clientY));
+  };
+  const end=ev=>{
+    window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',end); window.removeEventListener('pointercancel',end);
+    if(!ghost) return;
+    ghost.remove(); mark(null); dragEnded=true; setTimeout(()=>{dragEnded=false},0);
+    if(ev.type==='pointercancel') return;
+    const rid=roomAt(ev.clientX,ev.clientY);
+    if(rid) placeName(nid,rid);
+    else if(fromMap) unplace(nid);
+  };
+  window.addEventListener('pointermove',move,{passive:false}); window.addEventListener('pointerup',end); window.addEventListener('pointercancel',end);
+}
+
+/* ---------- Make a place ---------- */
+let edit=null, ask=false, makeMsg='';
+function changedPlaces(ids){
+  if(ids.includes(st.pick)||ids.includes(st.answer)) st={phase:'choose', pick:null, answer:null, tries:0, wrong:null, round:st.round};
+  wu={phase:'ready', order:[], i:0, found:[], wrong:null};
+  walkerHome();
+}
+function saveEdit(){
+  const name=(edit.name||'').trim().replace(/\s+/g,' '), clue=(edit.clue||'').trim().replace(/\s+/g,' ');
+  if(!name){ makeMsg='Type a name for your place.'; return render(); }
+  if(nameList().some(p=>p.id!==edit.id && p.name.toLowerCase()===name.toLowerCase())){ makeMsg='That place is already on the map.'; return render(); }
+  if(edit.id){ const m=mine.find(m=>m.id===edit.id); Object.assign(m,{name,clue,icon:edit.icon,color:edit.color}); changedPlaces([m.id]); }
+  else if(mine.length<3 && (M.build || !mine.some(m=>m.slot===edit.slot))){ mine.push({id:'my'+Date.now(),slot:edit.slot,name,clue,icon:edit.icon,color:edit.color}); changedPlaces([]); }
+  saveMine(); edit=null; makeMsg=''; drawMap(); render();
+}
+function removePlace(id){
+  mine=mine.filter(m=>m.id!==id); const rr=roomOf(id); if(rr){ delete placed[rr]; savePlaced(); } if(pickName===id) pickName=null; changedPlaces([id]); saveMine(); edit=null; drawMap(); render();
+}
+function resetAll(){
+  const ids=mine.map(m=>m.id); mine=[]; ids.forEach(id=>{ const rr=roomOf(id); if(rr) delete placed[rr]; }); savePlaced(); pickName=null; changedPlaces(ids); saveMine(); ask=false; edit=null; drawMap(); render();
+}
+const iconSvg=(k,c)=>`<svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="${c}" stroke="#17324a" stroke-width="1">${ICONS[k]}</g></svg>`;
+function renderMake(){
+  const role=$('role'), say=$('say'), panel=$('panel');
+  role.className='warm'; role.textContent='Make';
+  document.querySelectorAll('.place').forEach(g=>{ g.classList.remove('sel','win','found'); g.classList.toggle('dim', !M.build && !g.dataset.id.startsWith('my')); g.classList.toggle('sel', M.build ? g.dataset.id===pickName : (!!edit && g.dataset.id===edit.id)); });
+  if(edit){
+    say.textContent=edit.id?'Change your place.':'Make your own place.';
+    panel.innerHTML=`
+      <form id="mk" class="make-scroll" autocomplete="off">
+        <label for="mk-name">Place name</label>
+        <input type="text" id="mk-name" maxlength="24" placeholder="secret garden" value="${esc(edit.name)}">
+        <label for="mk-clue">Clue (optional)</label>
+        <input type="text" id="mk-clue" maxlength="40" placeholder="I like flowers." value="${esc(edit.clue)}">
+        <label>Picture</label>
+        <div class="picks">${Object.keys(ICONS).map(k=>`<button type="button" class="${edit.icon===k?'on':''}" data-icon="${k}" aria-label="${k}">${iconSvg(k,edit.color)}</button>`).join('')}</div>
+        <label>Color</label>
+        <div class="picks">${COLORS.map((c,i)=>`<button type="button" class="${edit.color===c?'on':''}" data-color="${i}" aria-label="color ${i+1}" style="background:${c}"></button>`).join('')}</div>
+        ${makeMsg?`<div class="msg try" id="mk-msg">${esc(makeMsg)}</div>`:''}
+        <div class="row"><button type="submit" id="mk-save">Save</button><button type="button" class="ghost" id="mk-cancel">Cancel</button></div>
+        ${edit.id?'<button type="button" class="danger" id="mk-del">Delete this place</button>':''}
+      </form>`;
+    $('mk-name').addEventListener('input',e=>{edit.name=e.target.value});
+    $('mk-clue').addEventListener('input',e=>{edit.clue=e.target.value});
+    panel.querySelectorAll('[data-icon]').forEach(b=>b.addEventListener('click',()=>{edit.icon=b.dataset.icon; render()}));
+    panel.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{edit.color=COLORS[+b.dataset.color]; render()}));
+    $('mk').addEventListener('submit',e=>{e.preventDefault(); saveEdit()});
+    $('mk-cancel').addEventListener('click',()=>{edit=null; makeMsg=''; render()});
+    if(edit.id) $('mk-del').addEventListener('click',()=>removePlace(edit.id));
+  } else if(M.build){
+    say.textContent='Drag a name onto a room.';
+    const free=nameList().filter(n=>!roomOf(n.id)), sel=pickName&&nameList().find(n=>n.id===pickName);
+    panel.innerHTML=`
+      <h2>Names (${free.length} left)</h2>
+      <div class="make-scroll" id="namebox">
+        <p class="hint">Drag a name onto a room. You can also tap a name, then tap a room.</p>
+        <div class="chips">${free.map(n=>`<button type="button" class="chip${n.custom?' mychip':''}${n.id===pickName?' on':''}" data-name="${n.id}">${esc(n.name)}</button>`).join('')||'<p class="hint">Every name is on the map.</p>'}</div>
+        ${sel&&roomOf(sel.id)?`<div class="mine"><b>${esc(sel.name)}</b><button class="ghost" id="unplace">Take off</button></div><p class="hint">Tap an empty room to move it.</p>`:''}
+        <h2>My places (${mine.length} of 3)</h2>
+        ${mine.map(m=>`<div class="mine">${iconSvg(m.icon,m.color).replace('<svg','<svg width="32" height="32"')}<b>${esc(m.name)}</b><button class="ghost" data-edit="${m.id}">Edit</button></div>`).join('')}
+        ${mine.length<3?'<button class="ghost" id="newplace">+ New place</button>':''}
+        <p class="hint">Saved on this tablet only.</p>
+      </div>
+      <div class="spacer"></div>
+      ${ask?`<p class="hint">Take every name off the map?</p><div class="row"><button class="danger" id="cl-yes">Yes, clear</button><button class="ghost" id="cl-no">Keep them</button></div>`:(Object.keys(placed).length?'<button class="ghost" id="clearmap">Clear the map</button>':'')}`;
+    panel.querySelectorAll('[data-name]').forEach(b=>{
+      b.addEventListener('pointerdown',e=>startDrag(e,b.dataset.name,b.textContent,false));
+      b.addEventListener('click',()=>{ if(dragEnded) return; pickName=pickName===b.dataset.name?null:b.dataset.name; render(); });
+    });
+    panel.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{edit=Object.assign({},mine.find(m=>m.id===b.dataset.edit)); render()}));
+    if($('newplace')) $('newplace').addEventListener('click',()=>{ edit={id:null,slot:-1,name:'',clue:'',icon:'star',color:COLORS[0]}; render(); });
+    if($('unplace')) $('unplace').addEventListener('click',()=>unplace(pickName));
+    if($('clearmap')) $('clearmap').addEventListener('click',()=>{ask=true; render()});
+    if($('cl-yes')) $('cl-yes').addEventListener('click',()=>{ const ids=Object.values(placed); placed={}; savePlaced(); pickName=null; ask=false; changedPlaces(ids); drawMap(); render(); });
+    if($('cl-no')) $('cl-no').addEventListener('click',()=>{ask=false; render()});
+  } else {
+    say.textContent='Make your own places for the map.';
+    panel.innerHTML=`
+      <h2>My places (${mine.length} of 3)</h2>
+      <div class="make-scroll">
+        ${mine.length?mine.map(m=>`<div class="mine">${iconSvg(m.icon,m.color).replace('<svg','<svg width="32" height="32"')}<b>${esc(m.name)}</b><button class="ghost" data-edit="${m.id}">Edit</button></div>`).join(''):''}
+        <p class="hint">${mine.length<3?'Tap a “+ new place” spot on the map.':'All 3 spots are used. Edit or delete one to make a new place.'}</p>
+        <p class="hint">Saved on this tablet only.</p>
+      </div>
+      <div class="spacer"></div>
+      ${mine.length?(ask?`<p class="hint">Delete all ${mine.length} of your places?</p><div class="row"><button class="danger" id="rs-yes">Yes, delete</button><button class="ghost" id="rs-no">Keep them</button></div>`:'<button class="ghost" id="rs">Delete all my places</button>'):''}`;
+    panel.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{edit=Object.assign({},mine.find(m=>m.id===b.dataset.edit)); render()}));
+    if($('rs')) $('rs').addEventListener('click',()=>{ask=true; render()});
+    if($('rs-yes')) $('rs-yes').addEventListener('click',resetAll);
+    if($('rs-no')) $('rs-no').addEventListener('click',()=>{ask=false; render()});
+  }
+}
 function setMode(m){
-  mode=m;
+  const redraw=(m==='make')!==(mode==='make');
+  mode=m; edit=null; ask=false; makeMsg='';
+  if(redraw) drawMap();
+  walkerHome();
   if(m!=='warm'){ clearTimeout(nextTimer); try{speechSynthesis.cancel()}catch(e){} }
   render();
 }
 function render(){
   $('m-warm').classList.toggle('on',mode==='warm');
   $('m-pair').classList.toggle('on',mode==='pair');
-  mode==='warm' ? renderWarm() : renderPair();
+  $('m-make').classList.toggle('on',mode==='make');
+  wEl().style.display = mode==='make' ? 'none' : ''; $('pad').hidden = mode==='make';
+  mode==='warm' ? renderWarm() : mode==='make' ? renderMake() : renderPair();
 }
 
 function start(saved){
-  if(saved && saved.st){ st=Object.assign(st,saved.st); if(saved.wu) wu=saved.wu; if(saved.mode) mode=saved.mode; }
-  drawMap();
+  if(saved && saved.st){ if(saved.mapId&&MAPS[saved.mapId]&&saved.mapId!==mapId){ mapId=saved.mapId; M=MAPS[mapId]; mine=loadMine(); placed=loadPlaced(); } st=Object.assign(st,saved.st); if(saved.wu) wu=saved.wu; if(saved.mode==='warm'||saved.mode==='pair') mode=saved.mode; }
+  buildGraph(); drawTabs(); drawCharBtn(); drawMap(); walkerHome();
+  wirePad();
+  $('charbtn').addEventListener('click',openPicker);
+  $('cp-close').addEventListener('click',closePicker);
+  $('charpick').addEventListener('click',e=>{ if(e.target.id==='charpick') closePicker(); });
   document.querySelectorAll('#modes button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
   render();
 }
-window.claude?.hot?.snapshot?.(()=>({st,wu,mode}));
+window.claude?.hot?.snapshot?.(()=>({st,wu,mode,mapId}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
 }
 </script>

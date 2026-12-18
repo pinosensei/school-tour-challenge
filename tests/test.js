@@ -1,7 +1,7 @@
 const {JSDOM}=require('jsdom');const fs=require('fs');
 const html=fs.readFileSync(process.argv[2],'utf8');
 const spoken=[];
-const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+const dom=new JSDOM(html,{url:'https://x.test/',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
   w.SpeechSynthesisUtterance=function(t){this.text=t};
   w.speechSynthesis={speak:u=>spoken.push(u.text),cancel(){},getVoices:()=>[{name:'Samantha',lang:'en-US'}],onvoiceschanged:null};
 }});
@@ -33,7 +33,7 @@ setTimeout(async()=>{
   ok(classes.every(c=>c==='place'),'after Hide & Pass: all six places look the same ('+new Set(classes).size+' style)');
   ok(!panel().includes('I like')&&!panel().toLowerCase().includes('library'),'after Hide & Pass: clue and answer not in the panel');
   ok(!d.getElementById('app').innerHTML.includes('I like'),'after Hide & Pass: no clue text anywhere in the page');
-  const attrs=[...d.querySelectorAll('*')].flatMap(e=>[...e.attributes].filter(a=>a.name.startsWith('data-')&&a.name!=='data-id'&&!(a.name==='data-mode'&&/^(warm|pair)$/.test(a.value))).map(a=>a.name+'='+a.value));
+  const attrs=[...d.querySelectorAll('*')].flatMap(e=>[...e.attributes].filter(a=>a.name.startsWith('data-')&&a.name!=='data-id'&&!(a.name==='data-dir'&&/^(up|down|left|right)$/.test(a.value))&&!(a.name==='data-mode'&&/^(warm|pair|make)$/.test(a.value))).map(a=>a.name+'='+a.value));
   ok(attrs.length===0,'after Hide & Pass: no hidden data attribute holds the answer');
   ok(!d.getElementById('hide'),'Hide & Pass button gone in guess phase');
   ok(d.getElementById('role').textContent==='Visitor','header shows Visitor');
@@ -100,5 +100,107 @@ setTimeout(async()=>{
   ok(panel().includes('Place 1 of 15') && d.querySelectorAll('.place.found').length===0,'Play again restarts fresh');
   btn('m-pair').click();
   ok(d.querySelectorAll('.place.found').length===0,'no warm-up green on the pair map');
+  // ---- Make a place ----
+  const ev=(el,t)=>el.dispatchEvent(new dom.window.Event(t,{bubbles:true}));
+  const type=(id,v)=>{const e=d.getElementById(id);e.value=v;ev(e,'input')};
+  btn('m-make').click();
+  ok(d.querySelectorAll('.slotg').length===3,'Make a place shows 3 empty spots');
+  d.querySelector('.slotg').dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));
+  ok(!!d.getElementById('mk-name'),'tapping an empty spot opens the form');
+  d.getElementById('mk').dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));
+  ok(d.getElementById('mk-msg')?.textContent.includes('Type a name'),'empty name is refused');
+  type('mk-name','library'); d.getElementById('mk').dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));
+  ok(d.getElementById('mk-msg')?.textContent.includes('already'),'duplicate name is refused');
+  type('mk-name','secret garden'); type('mk-clue','I like flowers.');
+  d.querySelector('[data-icon="flower"]').click(); d.querySelector('[data-color="2"]').click();
+  ok(d.getElementById('mk-name').value==='secret garden','typed name survives picking a picture and color');
+  btn('mk-save').click();
+  ok(!!d.querySelector('.place[aria-label="secret garden"]'),'secret garden appears on the map');
+  ok(d.querySelectorAll('.place').length===16 && d.querySelectorAll('.slotg').length===2,'16 places, 2 empty spots left');
+  // tricky text is shown as text, not code
+  d.querySelectorAll('.slotg')[0].dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));
+  type('mk-name','<b>roof</b> & top'); btn('mk-save').click();
+  ok(!d.querySelector('#map b') && [...d.querySelectorAll('.place')].some(g=>g.getAttribute('aria-label')==='<b>roof</b> & top'),'odd characters stay plain text');
+  const roof=[...d.querySelectorAll('.place')].find(g=>g.getAttribute('aria-label')==='<b>roof</b> & top').dataset.id;
+  // saved on the tablet
+  const saved=JSON.parse(dom.window.localStorage.getItem('schoolTour.myPlaces.v1'));
+  ok(saved.length===2 && saved[0].name==='secret garden' && saved[0].clue==='I like flowers.','places saved on this tablet');
+  // pair round with custom place
+  btn('m-pair').click(); btn('switch')?.click();
+  const sg=d.querySelector('.place[aria-label="secret garden"]').dataset.id;
+  tap(sg); ok(panel().includes('I like flowers.'),'guide sees the custom clue');
+  btn('hide').click();
+  ok(!d.getElementById('app').innerHTML.includes('I like flowers') && d.querySelectorAll('.place.sel,.place.win,.place.dim').length===0,'custom place and clue hidden after Hide & Pass');
+  tap('gym'); ok(panel().includes('Try again'),'wrong guess on a custom round can retry');
+  tap(sg); ok(d.querySelector('.place.win')?.dataset.id===sg && !!d.getElementById('yes'),'custom place can be guessed and revealed');
+  btn('switch').click(); tap(roof); ok(!d.querySelector('#panel .clue') && panel().includes('Think of a clue'),'place with no clue shows a clue prompt');
+  btn('hide').click();
+  // warm-up includes custom places
+  btn('m-warm').click(); btn('go').click();
+  ok(panel().includes('of 17'),'warm-up goes through 17 places');
+  const heard2=new Set();
+  for(let k=1;k<=17;k++){ const n=name(); heard2.add(n); tap(idOf(n)); await wait(750); }
+  ok(heard2.has('secret garden') && heard2.size===17 && d.getElementById('done'),'warm-up asks the custom places too');
+  // reload keeps places
+  const dom2=new JSDOM(html,{url:'https://x.test/',runScripts:'dangerously'});
+  dom2.window.localStorage.setItem('schoolTour.myPlaces.v1',dom.window.localStorage.getItem('schoolTour.myPlaces.v1'));
+  // (separate jsdom instances share no storage; check by reloading same window instead)
+  // edit and delete
+  btn('m-make').click();
+  d.querySelector('[data-edit="'+sg+'"]').click(); type('mk-name','flower garden'); btn('mk-save').click();
+  ok(!!d.querySelector('.place[aria-label="flower garden"]') && !d.querySelector('.place[aria-label="secret garden"]'),'Edit renames the place');
+  // deleting a hidden secret resets the pair round
+  btn('m-pair').click(); ok(d.getElementById('role').textContent==='Visitor','pair round still waiting on roof guess');
+  btn('m-make').click(); tap(roof); btn('mk-del').click();
+  ok(!d.querySelector('.place[data-id="'+roof+'"]') && d.querySelectorAll('.slotg').length===2,'Delete removes the place and frees its spot');
+  btn('m-pair').click(); ok(d.getElementById('role').textContent==='Guide' && btn('hide')?.disabled,'deleting the hidden place restarts the choice');
+  btn('m-make').click(); btn('rs').click(); ok(!!btn('rs-yes'),'Delete all asks first'); btn('rs-no').click();
+  ok(d.querySelectorAll('.place').length===16,'Keep them keeps places');
+  btn('rs').click(); btn('rs-yes').click();
+  ok(d.querySelectorAll('.place').length===15 && JSON.parse(dom.window.localStorage.getItem('schoolTour.myPlaces.v1')).length===0,'Delete all clears places and storage');
+  // three max
+  for(let k=0;k<3;k++){ d.querySelector('.slotg').dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true})); type('mk-name','spot '+k); btn('mk-save').click(); }
+  ok(d.querySelectorAll('.slotg').length===0 && panel().includes('All 3 spots'),'only 3 own places');
+  // reload from storage
+  const keep=dom.window.localStorage.getItem('schoolTour.myPlaces.v1');
+  const dom3=new JSDOM(html,{url:'https://x.test/',runScripts:'dangerously',beforeParse(w){w.localStorage.setItem('schoolTour.myPlaces.v1',keep)}});
+  await wait(300);
+  ok(dom3.window.document.querySelectorAll('.place').length===18,'places come back after reloading');
+  const dom4=new JSDOM(html,{url:'https://x.test/',runScripts:'dangerously',beforeParse(w){w.localStorage.setItem('schoolTour.myPlaces.v1','[{"id":"my1","slot":0,"name":"x","icon":"star","color":"red;x"}, "junk", {"id":"bad"}]')}});
+  await wait(300);
+  ok(dom4.window.document.querySelectorAll('.place').length===15,'broken saved data is ignored');
+  // ---- Map tabs, second map, walking character ----
+  const W=()=>d.getElementById('walker').getAttribute('transform');
+  ok(btn('map-school').classList.contains('on') && !!btn('map-center'),'map tabs show, School first');
+  btn('map-center').click();
+  ok(d.querySelectorAll('.place').length===18 && !!d.querySelector('.place[aria-label="swimming pool"]'),'Community Center map has 18 places');
+  ok(btn('map-center').classList.contains('on') && dom.window.localStorage.getItem('schoolTour.map.v1')==='center','map choice is remembered');
+  ok(JSON.parse(dom.window.localStorage.getItem('schoolTour.myPlaces.v1')).length===3 && d.querySelectorAll('.slotg').length===3,'own places belong to their map');
+  btn('m-pair').click();
+  ok(btn('role').textContent==='Guide' && W()==='translate(365.0 556.0)','new map starts a fresh round, walker at the entrance');
+  tap('pool'); btn('hide').click();
+  const attrs2=[...d.querySelectorAll('*')].flatMap(e=>[...e.attributes].filter(a=>a.name.startsWith('data-')&&a.name!=='data-id'&&!(a.name==='data-dir'&&/^(up|down|left|right)$/.test(a.value))&&!(a.name==='data-mode'&&/^(warm|pair|make)$/.test(a.value))).map(a=>a.name));
+  ok(attrs2.length===0 && d.querySelectorAll('.place.sel,.place.win,.place.dim').length===0 && W()==='translate(365.0 556.0)','center map: secret hidden, walker stays at the entrance');
+  tap('gym'); ok(panel().includes('Try again') && W()==='translate(365.0 556.0)','wrong guess: walker does not move');
+  tap('pool'); await wait(120);
+  ok(d.getElementById('walker').classList.contains('walking'),'reveal: walker starts walking');
+  await wait(2800);
+  ok(W()==='translate(305.0 212.0)' && !d.getElementById('walker').classList.contains('walking'),'walker arrives at the swimming pool door');
+  btn('switch').click(); ok(W()==='translate(365.0 556.0)','Switch Roles sends the walker back to the entrance');
+  // warm-up walks from place to place
+  btn('m-warm').click(); btn('go').click();
+  const f1=name(); tap(idOf(f1)); await wait(2800);
+  const a1=W(); ok(a1!=='translate(365.0 556.0)','warm-up: walker walks to the right answer');
+  tap(idOf(name())); await wait(2800);
+  ok(W()!==a1,'warm-up: walker walks on to the next place');
+  // character picker
+  btn('charbtn').click();
+  ok(!btn('charpick').hidden && d.querySelectorAll('.cp').length===10,'character picker shows 10 characters');
+  d.querySelector('[data-char="hana"]').click();
+  ok(btn('charpick').hidden && dom.window.localStorage.getItem('schoolTour.char.v1')==='hana' && btn('charbtn').getAttribute('aria-label').includes('Hana'),'picking Hana saves the walker');
+  ok(!d.querySelector('[data-char]'),'picker closed, no leftover buttons');
+  // back to school
+  btn('map-school').click();
+  ok(d.querySelectorAll('.place').length===18 && W()==='translate(500.0 206.0)','School map comes back with its own places');
   console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0);
 },300);
